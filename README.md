@@ -11,3 +11,13 @@ Preview locally:
 ```bash
 python3 -m http.server 5178 --directory site
 ```
+
+## Live demo
+
+https://onlinepixelcode-collab.github.io/vaghaus-performance/ (GitHub Pages, served from the `gh-pages` branch).
+
+Publish changes after rebuilding:
+
+```bash
+node build/build.mjs && git add -A && git commit -m "Update site" && git push && git push -f origin $(git subtree split --prefix site):refs/heads/gh-pages
+```
