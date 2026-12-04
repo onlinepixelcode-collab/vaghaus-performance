@@ -1,0 +1,17 @@
+<!--{"key":"plan","nav":"plan","sheet":"VH-07","name":"PLAN A BUILD","scripts":["pages.mjs"],"title":"Plan a build","desc":"Plan your build: pick your car, your goal and budget, choose parts by system, and get a priced build code to share or quote on WhatsApp."}-->
+<section class="page-head wrap"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Plan a build</span></nav><span class="eyebrow">VH-07 · Plan a build</span><h1 class="h1">Plan the<br><span class="red">build.</span></h1><p class="lead">Car, goal, budget, systems. We pull matching parts from the live catalogue and price it as you go.</p></section>
+<section class="wrap plan" id="plan">
+  <div class="plan-main">
+    <div class="pl-step card" data-pstep="1"><div class="pl-h"><span class="mono">01</span><h2 class="h3">Your car</h2></div><div id="pl-car"></div></div>
+    <div class="pl-step card" data-pstep="2"><div class="pl-h"><span class="mono">02</span><h2 class="h3">The goal</h2></div>
+      <div class="goal-g" role="radiogroup" aria-label="Build goal">
+        <button class="goal" role="radio" aria-checked="false" data-goal="daily"><b>Daily+</b><span>OEM+ looks, sound and response you can live with every day.</span></button>
+        <button class="goal" role="radio" aria-checked="false" data-goal="street"><b>Street</b><span>Aero, intake, exhaust and a tune — the full street package.</span></button>
+        <button class="goal" role="radio" aria-checked="false" data-goal="track"><b>Track</b><span>Cooling, protection, power and chassis for hard laps.</span></button>
+        <button class="goal" role="radio" aria-checked="false" data-goal="show"><b>Show</b><span>Carbon everything, lights and details that stop the meet.</span></button>
+      </div></div>
+    <div class="pl-step card" data-pstep="3"><div class="pl-h"><span class="mono">03</span><h2 class="h3">Budget <output class="mono" id="pl-bv"></output></h2></div><input type="range" id="pl-b" min="5000" max="200000" step="5000" value="60000" aria-label="Budget in rand" class="st-range"><div class="mono prow"><span>R 5,000</span><span>R 200,000+</span></div></div>
+    <div class="pl-step card" data-pstep="4"><div class="pl-h"><span class="mono">04</span><h2 class="h3">Systems &amp; parts</h2></div><div class="pl-sys" id="pl-sys"></div><div id="pl-parts"></div></div>
+  </div>
+  <aside class="plan-sum card" aria-live="polite" id="pl-sum"></aside>
+</section>

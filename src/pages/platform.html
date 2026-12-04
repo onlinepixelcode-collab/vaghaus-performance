@@ -1,0 +1,24 @@
+<!--{"key":"platform","nav":"platforms","sheet":"VH-03","scripts":["shop.mjs"],"variants":[
+ {"file":"volkswagen.html","name":"VOLKSWAGEN","title":"Volkswagen performance parts","desc":"Volkswagen performance parts — Golf R, GTI, Polo GTI and more. Aero, intakes, exhausts and ECU from VagHaus Performance.","vars":{"mk":"Volkswagen","code":"VW","sheet":"VH-03.1","img":"","lead":"Golf GTI and R, Polo GTI, Tiguan R — MK5 to MK8. Pick your chassis or filter below."}},
+ {"file":"audi.html","name":"AUDI","title":"Audi performance parts","desc":"Audi performance parts — RS3, S3, TT RS, R8. Aero, intakes, exhausts and ECU from VagHaus Performance.","vars":{"mk":"Audi","code":"AUDI","sheet":"VH-03.2","img":"","lead":"RS3, S3, TT RS and R8 — 8V, 8Y and more. Pick your chassis or filter below."}},
+ {"file":"bmw.html","name":"BMW","title":"BMW performance parts","desc":"BMW performance parts — M2, M3, M4, M340i, X3M and more. Aero, carbon, intakes, exhausts, bootmod3 and S100 packages.","vars":{"mk":"BMW","code":"BMW","sheet":"VH-03.3","img":"<img class=\"ol-img\" src=\"assets/img/m4-side.webp\" alt=\"\" width=\"2400\" height=\"1000\">","lead":"M2, M3, M4, M340i, X3M and more — F- and G-series. Pick your chassis or filter below."}},
+ {"file":"mercedes.html","name":"MERCEDES-BENZ","title":"Mercedes-Benz performance parts","desc":"Mercedes-Benz and AMG performance parts — A35, A45, CLA45, C63, G-Class. From VagHaus Performance.","vars":{"mk":"Mercedes-Benz","code":"AMG","sheet":"VH-03.4","img":"","lead":"A35, A45, CLA45, C63 and G-Class. Pick your chassis or filter below."}}
+]}-->
+<section class="onelight">
+  <div class="ghost ol-ghost" aria-hidden="true">{{code}}</div>
+  {{img}}<img class="ol-img lines" data-ol-fallback src="assets/img/m4-side-lines.webp" alt="" width="2400" height="1000">
+  <div class="wrap ol-in"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="shop.html">Shop</a><span>{{mk}}</span></nav><span class="eyebrow">{{sheet}} · Platform</span><h1 class="display">{{mk}}</h1><p class="lead">{{lead}}</p>
+  <div class="ol-meta mono"><span><b data-ph-count></b> parts listed</span><span>Fitment confirmed by VIN on request</span></div>
+  <div class="ol-chips" data-ph-chips aria-label="Chassis codes"></div></div>
+</section>
+<div class="wrap listing" data-listing data-make="{{mk}}">
+  <aside class="filters" aria-label="Filters"></aside>
+  <div>
+    <div class="ltool"><div class="row" style="gap:10px"><button class="btn btn-sm fopen" data-fopen>Filters</button><span class="mono" data-count aria-live="polite"></span></div>
+      <div class="ltool-r"><label class="sr" for="sort">Sort by</label><select class="sel" id="sort"><option value="featured">Featured (fitment first)</option><option value="price-asc">Price: low → high</option><option value="price-desc">Price: high → low</option><option value="newest">Newest</option><option value="az">A → Z</option></select>
+      <button class="vbtn" data-view="grid" aria-label="Grid view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg></button><button class="vbtn" data-view="list" aria-label="List view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div>
+    <div class="act-chips"></div>
+    <div class="pgrid"></div>
+    <button class="btn btn-tq" data-more hidden>Load more</button>
+  </div>
+</div>

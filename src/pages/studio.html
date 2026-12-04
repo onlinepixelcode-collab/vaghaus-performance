@@ -1,0 +1,19 @@
+<!--{"key":"studio","nav":"studio","sheet":"VH-07B","name":"THE STUDIO","three":true,"nofooter":true,"nolenis":true,"scripts":["studio.mjs"],"title":"The Studio — build it in 3D","desc":"The VagHaus Studio: change paint, carbon, wheels, calipers and stance on a 3D BMW M4 G82, add real catalogue parts, and get a priced build code to share or quote on WhatsApp."}-->
+<section class="studio" id="studio" data-bg="dark" aria-label="The Studio 3D visualiser">
+  <div class="st-stage">
+    <canvas id="st-canvas" aria-label="3D car — drag to orbit, scroll or pinch to zoom" data-cursor="drag"></canvas>
+    <div class="st-hots"></div>
+    <div class="st-load mono" role="status"><span>Loading the Studio</span><b>0%</b></div>
+    <div class="st-fallback" hidden><img src="assets/img/m4-hero34.webp" alt="BMW M4 G82 render" width="2400" height="1350"><p class="mono">3D needs WebGL 2. You can still pick parts and get a quote.</p></div>
+    <div class="st-head"><span class="eyebrow">VH-07B · The Studio</span><h1 class="h2">Build it. <span class="red">See it.</span></h1></div>
+    <div class="st-tools"><button class="btn btn-sm frost" data-st-ar>View in AR</button><button class="btn btn-sm frost" data-st-full>Fullscreen</button></div>
+    <p class="st-hint mono">Drag to orbit · scroll to zoom · tap a hotspot</p>
+    <div class="st-bar frost"><span class="mono">BUILD TOTAL</span><b data-st-total>R 0.00</b><span class="mono"><span data-st-n>0</span> parts</span><button class="btn btn-sm btn-red st-mob" data-st-panel>Build options</button></div>
+  </div>
+  <aside class="st-panel frost" id="st-panel" aria-label="Build options">
+    <div class="st-steps" role="tablist" aria-label="Studio steps"></div>
+    <div class="st-body"></div>
+    <div class="st-nav"><button class="btn btn-sm st-prev">Back</button><button class="btn btn-sm btn-red st-next">Next</button></div>
+  </aside>
+</section>
+<div class="modal frost st-cmp" id="st-cmp" role="dialog" aria-modal="true" aria-label="Compare two builds" aria-hidden="true"><div class="dr-h"><h3>Build A vs build B</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="st-cmp-b" style="padding:22px"></div></div>
