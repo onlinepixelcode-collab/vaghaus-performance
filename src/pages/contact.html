@@ -1,5 +1,5 @@
-<!--{"key":"contact","nav":"contact","sheet":"VH-19","name":"CONTACT","scripts":["pages.mjs"],"title":"Contact","desc":"Contact VagHaus Performance — WhatsApp 063 691 2618, info@vaghausperformance.co.za. Mon–Fri 09:00–18:30."}-->
-<section class="page-head wrap"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Contact</span></nav><span class="eyebrow">VH-19 · Contact</span><h1 class="h1">Talk to<br><span class="red">the team.</span></h1>
+<!--{"key":"contact","nav":"contact","sheet":"VH-19","name":"CONTACT","css":["story.css"],"scripts":["pages.mjs","contact.mjs"],"title":"Contact","desc":"Contact VagHaus Performance — WhatsApp 063 691 2618, info@vaghausperformance.co.za. Mon–Fri 09:00–18:30."}-->
+<section class="page-head wrap ct-head"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Contact</span></nav><span class="eyebrow">VH-19 · Contact</span><h1 class="display ct-h">Talk to <span class="red">the team.</span></h1><p class="lead ct-lead">Fitment questions, sourcing a part or quoting a full build. WhatsApp is fastest; every message gets a reply within one business day.</p>
 <p class="status-pill mono" data-status></p></section>
 <section class="wrap contact-g">
   <div class="c-cards">
@@ -22,5 +22,31 @@
       <label class="check"><input type="checkbox" name="consent" required> <span>I agree that VagHaus may use these details to reply (POPIA). <a class="red link-u" href="policy.html?p=privacy">Privacy</a></span></label>
       <button class="btn btn-red">Send message</button>
     </form>
+  </div>
+</section>
+<section class="wrap ct-find" aria-labelledby="ct-find-h">
+  <div class="ct-find-head">
+    <div><span class="eyebrow">Find us</span><h2 id="ct-find-h" class="h2">Our <span class="red">location.</span></h2></div>
+    <p class="ct-find-sub">Shopping online? We deliver nationwide. For collections and visits, the address and directions are below.</p>
+  </div>
+  <!-- Set data-address to the confirmed street address (e.g. "Unit 1, 10 Example Road, Suburb, City, 0000").
+       contact.mjs then embeds the Google map and the "Get directions" link automatically. -->
+  <div class="ct-map" data-map data-address="">
+    <div class="ct-map-frame">
+      <div class="ct-map-pending">
+        <svg class="ct-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.6 7-12a7 7 0 1 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <b>Showroom address coming soon</b>
+        <span>The map and directions will appear here as soon as VagHaus confirms the collection address.</span>
+      </div>
+    </div>
+    <aside class="ct-map-card card">
+      <span class="mono">Address</span>
+      <b class="ct-addr" data-addr-text>To be confirmed</b>
+      <p>Mon–Fri 09:00–18:30 · Sat &amp; Sun closed</p>
+      <div class="ct-map-acts">
+        <a class="btn btn-red btn-sm" href="https://wa.me/27636912618?text=Hi%20VagHaus%20Performance%2C%20where%20can%20I%20collect%20my%20order%3F" target="_blank" rel="noopener" data-wa="contact-map" data-dir-link>Ask on WhatsApp</a>
+        <a class="btn btn-tq btn-sm" href="policy.html?p=shipping">Delivery info</a>
+      </div>
+    </aside>
   </div>
 </section>

@@ -187,6 +187,7 @@ VH.renderGarage=function(){
   const car=VH.garage.active(), lbl=car?VH.garage.label(car):'Add your car';
   $$('[data-garage-label]').forEach(e=>e.textContent=lbl);
   $$('[data-garage-sub]').forEach(e=>e.textContent=car?'Shopping for':'My Garage');
+  $$('[data-garage-dot]').forEach(e=>e.hidden=!car); $$('.garage-ico').forEach(e=>e.title=car?'My Garage · '+lbl:'My Garage');
   const b=$('#garage .dr-b'); if(!b) return;
   const list=VH.garage.list(), ai=LS.get('garageActive',0);
   b.innerHTML=`${list.length?`<div class="eyebrow" style="margin-bottom:10px">Saved cars</div><div style="display:grid;gap:8px;margin-bottom:22px">${list.map((c,i)=>`<div class="card row" style="padding:12px 14px;justify-content:space-between;flex-wrap:nowrap;${i===ai?'border-color:var(--red)':''}"><button style="text-align:left;flex:1" data-gsel="${i}"><b style="color:var(--h);display:block">${VH.esc(VH.garage.label(c))}</b><span class="mono" style="color:var(--meta)">${VH.esc(c.en)} ${i===ai?'· ACTIVE':''}</span></button><button class="x" aria-label="Remove ${VH.esc(VH.garage.label(c))}" data-gdel="${i}">✕</button></div>`).join('')}</div>`:''}
@@ -237,23 +238,47 @@ VH.renderCompareTray=function(){
 document.addEventListener('click',e=>{if(e.target.closest('[data-cmpclear]')){LS.set('compare',[]);VH.renderCompareTray()}});
 
 /* ---------- search ---------- */
-function searchIndex(q){
+const SYN={exhaust:'exhausts',intake:'intakes',induction:'intakes',tune:'ecu',tuning:'ecu',remap:'ecu',software:'ecu',coilover:'suspension',coilovers:'suspension',springs:'suspension',brake:'brakes',wheel:'wheels',rims:'wheels',spoiler:'aero',wing:'aero',lip:'aero',splitter:'aero',diffuser:'aero',e85:'ethanol',flex:'ethanol',intercooler:'turbo',merc:'mercedes',vw:'volkswagen'};
+function searchIndex(q,lim=12){
   q=q.trim().toLowerCase(); if(!q) return [];
-  const terms=q.split(/\s+/);
-  return P.map(p=>{const hay=(p.t+' '+p.pn+' '+p.ch.join(' ')+' '+p.en.join(' ')+' '+p.b+' '+p.c.map(VH.catName).join(' ')).toLowerCase();let s=0;for(const t of terms){if(!hay.includes(t))return null;s+=p.t.toLowerCase().includes(t)?2:1;if(p.ch.some(c=>c.toLowerCase()===t)||p.en.some(c=>c.toLowerCase()===t))s+=3}return {p,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,12).map(x=>x.p);
+  const terms=q.split(/\s+/).map(t=>SYN[t]&&!/^(vw|merc)$/.test(t)?t:t);
+  return P.map(p=>{const hay=(p.t+' '+p.pn+' '+p.ch.join(' ')+' '+p.en.join(' ')+' '+p.b+' '+p.c.map(VH.catName).join(' ')).toLowerCase();let s=0;for(const t of terms){if(!hay.includes(t))return null;s+=p.t.toLowerCase().includes(t)?2:1;if(p.ch.some(c=>c.toLowerCase()===t)||p.en.some(c=>c.toLowerCase()===t))s+=3}return {p,s}}).filter(Boolean).sort((a,b)=>b.s-a.s).slice(0,lim).map(x=>x.p);
 }
+// fuzzy fallback: if a term matches nothing, try its synonym (exhaust -> exhausts category etc.)
+function searchAll(q){ let r=searchIndex(q,500); if(r.length) return r;
+  const t=q.trim().toLowerCase().split(/\s+/).map(w=>SYN[w]||w.replace(/s$/,'')).join(' '); return t!==q.trim().toLowerCase()?searchIndex(t,500):r }
+VH.searchAll=searchAll;
 VH.searchIndex=searchIndex;
 function hl(t,q){let s=VH.esc(t);q.trim().split(/\s+/).filter(x=>x.length>1).forEach(w=>{s=s.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return s}
 function bindSearch(){
   const inp=$('#sq'), out=$('#sres'); if(!inp) return; let hi=-1;
-  const run=()=>{const q=inp.value; hi=-1; if(!q.trim()){out.innerHTML=`<div class="grp">Popular</div>${['G80','S58','B58','RS3 8Y','W177','Golf R MK8','Ethanol','bootmod3'].map(x=>`<button class="code" style="margin:6px" data-sq="${x}">${x}</button>`).join('')}`;return}
-    const r=searchIndex(q); const nl=q.trim().split(/\s+/).length>=4||/\?|want|need|budget|which|what|fit/i.test(q);
+  let cat='';
+  const CATS=()=>[...new Set(P.flatMap(p=>p.c))].filter(c=>VH.catName(c)&&VH.catName(c)!==c||true);
+  const sysLink=c=>c==='ecu'?'ecu.html':c==='ethanol'?'ethanol.html':`category.html?c=${c}`;
+  const run=()=>{const q=inp.value; hi=-1; const qt=q.trim();
+    if(!qt){cat='';const cs=CATS().map(c=>[c,P.filter(p=>p.c.includes(c)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+      out.innerHTML=`<div class="grp">Popular searches</div><div class="sq-pop">${['G80','S58','B58','RS3 8Y','W177','Golf R MK8','Ethanol','bootmod3'].map(x=>`<button class="code" data-sq="${x}">${x}</button>`).join('')}</div>
+      <div class="grp">Systems &amp; parts</div><div class="sq-sys">${cs.map(([c,n])=>`<a href="${sysLink(c)}"><b>${VH.esc(VH.catName(c))}</b><small class="mono">${n} parts</small></a>`).join('')}</div>
+      <div class="grp">Plan a build</div><div class="sq-acts"><a href="plan.html"><b>Plan a build</b><small>Pick a goal, add parts by system, get a build code</small></a><a href="studio.html"><b>Open the Studio</b><small>See paint, wheels and parts in 3D</small></a><a href="source.html"><b>Source it for me</b><small>Can't find it? We'll find it</small></a></div>`;return}
+    const all=searchAll(q); const nl=qt.split(/\s+/).length>=4||/\?|want|need|budget|which|what|fit/i.test(q);
+    const counts={}; all.forEach(p=>p.c.forEach(c=>counts[c]=(counts[c]||0)+1));
+    if(cat&&!counts[cat]) cat='';
+    const list=(cat?all.filter(p=>p.c.includes(cat)):all), shown=list.slice(0,12);
+    const terms=qt.toLowerCase().split(/\s+/);
+    const sysHits=CATS().filter(c=>{const n=VH.catName(c).toLowerCase();return terms.some(t=>t.length>2&&(n.includes(t)||c.includes(t)||SYN[t]===c))}).slice(0,4);
+    const brands=[...new Set(P.map(p=>p.b).filter(Boolean))].filter(b=>terms.some(t=>t.length>1&&b.toLowerCase().includes(t))).slice(0,4);
+    const chips=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
     out.innerHTML=(nl?`<a href="#" data-ai="${VH.esc(q)}"><span style="width:56px;height:56px;border-radius:10px;background:var(--red);display:grid;place-items:center;color:#fff;font:700 .7rem var(--f-mono)">AI</span><span><b style="color:var(--h)">Ask VagHaus</b><br><span class="mono" style="color:var(--meta)">“${VH.esc(q)}”</span></span><span class="mono">↵</span></a>`:'')+
-    (r.length?`<div class="grp">Parts · ${r.length}</div>`+r.map(p=>`<a href="product.html?h=${p.h}"><img src="${VH.img(p.img[0],120)}" alt="" width="56" height="56" loading="lazy"><span><span style="color:var(--h)">${hl(p.t,q)}</span><br><span class="mono" style="color:var(--meta)">${p.pnRef?'REF':'P/N'} ${VH.esc(p.pn)} · ${p.ch.concat(p.en).slice(0,4).join(' · ')}</span></span><span class="price">${VH.money(p.p)}</span></a>`).join(''):`<div class="empty" style="margin:10px"><p class="h3">No exact match for “${VH.esc(q)}”.</p><p>Try a chassis code (G80, 8Y, W177), an engine (S58, B58, EA888) or a brand — or let us source it for you.</p><div class="row" style="justify-content:center"><a class="btn btn-sm btn-red" href="source.html?q=${encodeURIComponent(q)}">Source it for me</a><button class="btn btn-sm" data-ai="${VH.esc(q)}">Ask VagHaus</button></div></div>`);
+      (chips.length>1?`<div class="sq-chips" role="group" aria-label="Filter results by system"><button data-cat="" aria-pressed="${!cat}">All <i>${all.length}</i></button>${chips.map(([c,n])=>`<button data-cat="${c}" aria-pressed="${cat===c}">${VH.esc(VH.catName(c))} <i>${n}</i></button>`).join('')}</div>`:'')+
+      (sysHits.length||brands.length?`<div class="grp">Systems &amp; brands</div><div class="sq-sys">${sysHits.map(c=>`<a href="${sysLink(c)}"><b>${VH.esc(VH.catName(c))}</b><small class="mono">System · ${P.filter(p=>p.c.includes(c)).length} parts</small></a>`).join('')}${brands.map(b=>`<a href="shop.html?q=${encodeURIComponent(b)}"><b>${VH.esc(b)}</b><small class="mono">Brand · ${P.filter(p=>p.b===b).length} parts</small></a>`).join('')}</div>`:'')+
+      (shown.length?`<div class="grp">Parts · ${list.length}${cat?' in '+VH.esc(VH.catName(cat)):''}</div>`+shown.map(p=>`<a href="product.html?h=${p.h}"><img src="${VH.img(p.img[0],120)}" alt="" width="56" height="56" loading="lazy"><span><span style="color:var(--h)">${hl(p.t,q)}</span><br><span class="mono" style="color:var(--meta)">${p.pnRef?'REF':'P/N'} ${VH.esc(p.pn)} · ${p.ch.concat(p.en).slice(0,4).join(' · ')}</span></span><span class="price">${VH.money(p.p)}</span></a>`).join('')+
+        (list.length>12?`<a class="sq-all" href="shop.html?q=${encodeURIComponent(qt)}${cat?'&c='+cat:''}"><span>View all ${list.length} results</span><span class="mono">→</span></a>`:'')+
+        `<div class="sq-acts sq-acts-row"><a href="plan.html"><b>Plan a build</b><small>Add these parts to a build plan</small></a><a href="source.html?q=${encodeURIComponent(qt)}"><b>Not quite it?</b><small>We'll source it for you</small></a></div>`
+      :`<div class="empty" style="margin:10px"><p class="h3">No exact match for “${VH.esc(q)}”.</p><p>Try a chassis code (G80, 8Y, W177), an engine (S58, B58, EA888) or a brand, or let us source it for you.</p><div class="row" style="justify-content:center"><a class="btn btn-sm btn-red" href="source.html?q=${encodeURIComponent(q)}">Source it for me</a><button class="btn btn-sm" data-ai="${VH.esc(q)}">Ask VagHaus</button></div></div>`);
     if(q.length>2) VH.track('search',{q});
   };
   inp.addEventListener('input',run); run();
-  out.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){inp.value=b.dataset.sq;run();inp.focus()}});
+  out.addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(b){inp.value=b.dataset.sq;run();inp.focus()}const c=e.target.closest('[data-cat]');if(c){cat=c.dataset.cat;run();inp.focus()}});
   inp.addEventListener('keydown',e=>{const a=$$('a',out);if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hi=(hi+(e.key==='ArrowDown'?1:-1)+a.length)%a.length;a.forEach((x,i)=>x.classList.toggle('hi',i===hi));a[hi]&&a[hi].scrollIntoView({block:'nearest'})}
     if(e.key==='Enter'){e.preventDefault();if(a[hi])a[hi].click();else if(a[0])a[0].click()}});
 }
@@ -298,7 +323,7 @@ const AI={log:[],open(seed){VH.open('ai');VH.track('ai_open');if(!$('#ai-log').c
     const handoff=(sum)=>`<div class="row" style="margin-top:10px"><a class="btn btn-sm btn-red" target="_blank" rel="noopener" data-wa="ai" href="${VH.waLink(sum)}">Hand over on WhatsApp</a></div><p class="mono" style="margin:8px 0 0">${hrs.open?'Team is online now (Mon–Fri 09:00–18:30) — expect a reply shortly.':'We\'re closed right now — the team replies '+hrs.next+'.'}</p>`;
     if(/track|order\s?#?\d|where.*order|delivery status/.test(s)){
       const on=s.match(/#?\s?(\d{4,})/);
-      return `Order tracking runs through our courier tracking page. ${on?`I've noted order <b>#${on[1]}</b>.`:''} Open <a class="red link-u" href="track.html${on?'?o='+on[1]:''}">Track your order</a> and enter your order number + email. ${handoff('Hi VagHaus, I need an update on my order'+(on?' #'+on[1]:'')+'.')}`;}
+      return `For an order update, message the team with your order number — they'll check the courier status for you. ${on?`I've noted order <b>#${on[1]}</b>.`:''} Your confirmation email from checkout also carries the tracking link once it ships. ${handoff('Hi VagHaus, I need an update on my order'+(on?' #'+on[1]:'')+'.')}`;}
     if(/source|can.?t find|not listed|special order|import/.test(s)) return `We source parts that aren't listed — locally and internationally. Tell us the car, part, brand and budget on the <a class="red link-u" href="source.html?q=${encodeURIComponent(t)}">Source-it form</a>, or hand it straight to the team. ${handoff('Hi VagHaus, can you source this for me: '+t)}`;
     if(/workshop|install|fit it|fitting centre|who can fit/.test(s)) return `VagHaus supplies the parts and can recommend a trusted installation workshop near you. Tell the team your area and the job. ${handoff('Hi VagHaus, please recommend a workshop for: '+t)}`;
     if(/ethanol|e85|e95|methanol|flex/.test(s)&&!this.parseCar(t)) {const eth=P.filter(p=>p.c.includes('ethanol'));return `Ethanol (E85/E95) has a higher octane rating and cooling effect, which is why tuners use it — but it needs a fuel system and tune that support it. <b>Only run ethanol blends with a tune built for them, set up by a qualified workshop</b>; it can affect warranty and roadworthiness. VagHaus stocks:${planHTML(eth.slice(0,4),false)}<a class="red link-u" href="ethanol.html">Ethanol & flex-fuel guide →</a>`;}
@@ -335,17 +360,42 @@ VH.buildCode=function(o){const s=btoa(unescape(encodeURIComponent(JSON.stringify
 VH.readCode=function(c){try{c=c.replace(/^#/,'').replace(/^VH-/,'').replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(c))))}catch(e){return null}};
 
 /* ---------- forms (lead capture → WhatsApp / store) ---------- */
+/* ---------- form sending: company email + customer confirmation (FormSubmit) ----------
+   live:false keeps everything local (demo). Set live:true once the store owner agrees: the first
+   real submission sends a one-time activation email to VH.email; after that every form emails the
+   team and sends the customer an automatic confirmation (the `email` field). */
+VH.forms={live:false, endpoint:'https://formsubmit.co/ajax/'};
+const KIND_NAME={contact:'Contact message',source:'Sourcing request','studio-quote':'Studio build quote',plan:'Build plan quote',newsletter:'Newsletter'};
+VH.sendForm=async function(kind,data,opt={}){
+  const leads=LS.get('leads',[]); leads.push({kind,data,at:new Date().toISOString()}); LS.set('leads',leads); VH.track('form_submit',{kind});
+  const name=KIND_NAME[kind]||'Website form', who=(data.name||'').split(' ')[0];
+  if(!VH.forms.live) return {ok:false,demo:true};
+  const body=Object.assign({},data,{
+    _subject:`${name} — ${data.name||'website'}${opt.subject?' · '+opt.subject:''}`,
+    _template:'table', _captcha:'false',
+    _replyto:data.email||'',
+    _autoresponse:`Hi ${who||'there'}, thanks for contacting VagHaus Performance. We've received your ${name.toLowerCase()} and the team will reply within one business day (Mon–Fri 09:00–18:30). Need us sooner? WhatsApp ${VH.phone}.${opt.summary?'\n\nWhat you sent:\n'+opt.summary:''}`
+  });
+  try{const r=await fetch(VH.forms.endpoint+encodeURIComponent(VH.email),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});
+    const j=await r.json().catch(()=>({})); return {ok:r.ok&&String(j.success)!=='false',res:j};
+  }catch(e){return {ok:false,error:String(e)}}
+};
+VH.formOkHTML=function(kind,res,data,sum){
+  const sent=res&&res.ok;
+  return `<p class="h3" style="margin-bottom:10px">${sent?'Sent. ✓':'Locked in. ✓'}</p><p>${sent?`The team has your ${kind==='newsletter'?'subscription':'request'}${data.email?` and a confirmation is on its way to <b>${VH.esc(data.email)}</b>`:''}.`:`We've logged your ${kind==='newsletter'?'subscription':'request'}.`} ${kind==='newsletter'?'':'To reach the team instantly, send the summary on WhatsApp:'}</p>${kind==='newsletter'?'':`<a class="btn btn-red" href="${VH.waLink(sum)}" target="_blank" rel="noopener" data-wa="${kind}">Send on WhatsApp</a>`}<p class="mono" style="margin-top:12px;color:var(--meta)">${VH.hours().open?'Team online now':'Team replies '+VH.hours().next} · Mon–Fri 09:00–18:30</p>`;
+};
 VH.bindLeadForm=function(f,kind,summaryFn){
   if(!f) return; f.noValidate=true;
   f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
     $$('[required]',f).forEach(i=>{const bad=!i.value.trim()||(i.type==='email'&&!/^\S+@\S+\.\S+$/.test(i.value))||(i.type==='tel'&&i.value.replace(/\D/g,'').length<9);i.setAttribute('aria-invalid',bad);const er=i.closest('.field')?.querySelector('.err');if(er)er.textContent=bad?(i.type==='email'?'Enter a valid email':'Required'):'';if(bad&&ok){ok=false;i.focus()}});
     if(!ok) return;
-    const data=Object.fromEntries(new FormData(f).entries()); const leads=LS.get('leads',[]); leads.push({kind,data,at:new Date().toISOString()}); LS.set('leads',leads);
-    VH.track('form_submit',{kind});
+    const data=Object.fromEntries(new FormData(f).entries());
     const sum=summaryFn?summaryFn(data):Object.entries(data).map(([k,v])=>k+': '+v).join('\n');
+    const btn=f.querySelector('[type=submit]'); if(btn){btn.disabled=true;btn.dataset.t=btn.textContent;btn.textContent='Sending…'}
+    VH.sendForm(kind,data,{summary:sum}).then(res=>{ if(btn){btn.disabled=false;btn.textContent=btn.dataset.t}
     const ok_=f.parentElement.querySelector('.form-ok')||document.createElement('div'); ok_.className='form-ok card'; ok_.setAttribute('role','status');
-    ok_.innerHTML=`<p class="h3" style="margin-bottom:10px">Locked in. ✓</p><p>We've logged your ${kind==='newsletter'?'subscription':'request'}. ${kind==='newsletter'?'':'To reach the team instantly, send the summary on WhatsApp:'}</p>${kind==='newsletter'?'':`<a class="btn btn-red" href="${VH.waLink(sum)}" target="_blank" rel="noopener" data-wa="${kind}">Send on WhatsApp</a>`}<p class="mono" style="margin-top:12px;color:var(--meta)">${VH.hours().open?'Team online now':'Team replies '+VH.hours().next} · Mon–Fri 09:00–18:30</p>`;
-    f.after(ok_); f.hidden=true; ok_.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'});
+    ok_.innerHTML=VH.formOkHTML(kind,res,data,sum);
+    f.after(ok_); f.hidden=true; ok_.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'}); });
   });
 };
 
@@ -356,14 +406,14 @@ function toggleTheme(){
   const apply=()=>{document.documentElement.dataset.theme=next;LS.set('theme',next);document.dispatchEvent(new CustomEvent('vh:theme',{detail:next}));$$('.ignition').forEach(b=>b.setAttribute('aria-label','Switch to '+(next==='dark'?'light':'dark')+' theme'))};
   if(RM||!sw){apply();return} sw.classList.remove('go');void sw.offsetWidth;sw.classList.add('go');setTimeout(apply,380);
 }
-document.addEventListener('click',e=>{if(e.target.closest('.ignition'))toggleTheme()});
+document.addEventListener('click',e=>{if(e.target.closest('.ignition,.theme-m'))toggleTheme()});
 
 /* ---------- cursor ---------- */
 function cursor(){
   if(!FINE||RM) return; const c=$('.cur'); if(!c) return; document.documentElement.classList.add('has-cursor');
-  let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y; const xy=$('.cur-xy',c), ring=$('.cur-ring',c);
+  let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y; const ring=$('.cur-ring',c);
   addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;document.documentElement.style.setProperty('--mx',x+'px');document.documentElement.style.setProperty('--my',y+'px')},{passive:true});
-  (function loop(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;xy.textContent=`X ${String(Math.round(cx)).padStart(4,'0')}  Y ${String(Math.round(cy)).padStart(4,'0')}`;requestAnimationFrame(loop)})();
+  (function loop(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;c.style.transform=`translate3d(${cx}px,${cy}px,0)`;requestAnimationFrame(loop)})();
   document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cursor]');c.classList.toggle('ring',!!t&&t.dataset.cursor!=='torch');if(t&&t.dataset.cursor!=='torch')ring.textContent=t.dataset.cursor.toUpperCase();document.documentElement.classList.toggle('torch-on',!!t&&t.dataset.cursor==='torch')});
   document.addEventListener('pointerover',e=>{const f=e.target.closest('.frost');if(f)f.addEventListener('pointermove',ev=>{const r=f.getBoundingClientRect();f.style.setProperty('--mx',(ev.clientX-r.left)+'px');f.style.setProperty('--my',(ev.clientY-r.top)+'px')},{passive:true,once:false})},{once:false});
 }
@@ -394,14 +444,28 @@ function dotnav(){
 
 /* ---------- mega menu ---------- */
 function mega(){
-  const b=$('[data-mega]'), m=$('#mega'); if(!b||!m) return; let t;
-  const open=()=>{clearTimeout(t);m.classList.add('open');b.setAttribute('aria-expanded','true')}, close=()=>{t=setTimeout(()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')},180)};
-  b.addEventListener('click',()=>m.classList.contains('open')?(m.classList.remove('open'),b.setAttribute('aria-expanded','false')):open());
-  if(FINE){b.addEventListener('pointerenter',open);b.addEventListener('pointerleave',close);m.addEventListener('pointerenter',()=>clearTimeout(t));m.addEventListener('pointerleave',close)}
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){m.classList.remove('open');b.setAttribute('aria-expanded','false')}});
-  // counts
-  $$('[data-count-mk]',m).forEach(el=>{el.textContent=P.filter(p=>p.mk.includes(el.dataset.countMk)).length+' parts'});
-  $$('[data-count-ch]',m).forEach(el=>{const cs=el.dataset.countCh.split(',');el.textContent=P.filter(p=>p.ch.some(c=>cs.includes(c))||(el.dataset.countEn&&p.en.includes(el.dataset.countEn))).length});
+  const pairs=$$('[data-mega]').map(b=>[b,document.getElementById(b.dataset.mega)]).filter(x=>x[1]); if(!pairs.length) return; let t;
+  const shut=(m,b)=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')};
+  const open=(b,m)=>{clearTimeout(t);pairs.forEach(([b2,m2])=>{if(m2!==m)shut(m2,b2)});m.classList.add('open');b.setAttribute('aria-expanded','true')};
+  pairs.forEach(([b,m])=>{
+    const close=()=>{t=setTimeout(()=>shut(m,b),200)};
+    if(b.tagName==='BUTTON') b.addEventListener('click',()=>m.classList.contains('open')?shut(m,b):open(b,m));
+    else b.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open(b,m);m.querySelector('a')?.focus()}});
+    if(FINE){b.addEventListener('pointerenter',()=>open(b,m));b.addEventListener('pointerleave',close);m.addEventListener('pointerenter',()=>clearTimeout(t));m.addEventListener('pointerleave',close)}
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')pairs.forEach(([b,m])=>shut(m,b))});
+  document.addEventListener('focusin',e=>{if(!e.target.closest('.mega,[data-mega]'))pairs.forEach(([b,m])=>shut(m,b))});
+  const cc=c=>P.filter(p=>(Array.isArray(p.c)?p.c:[p.c]).includes(c)).length;
+  $$('[data-count-mk]').forEach(el=>{el.textContent=P.filter(p=>p.mk.includes(el.dataset.countMk)).length+' parts'});
+  $$('[data-count-ch]').forEach(el=>{const cs=el.dataset.countCh.split(',');el.textContent=P.filter(p=>p.ch.some(c=>cs.includes(c))||(el.dataset.countEn&&p.en.includes(el.dataset.countEn))).length});
+  $$('[data-count-cat]').forEach(el=>{const n=el.dataset.countCat==='ecu'?cc('ecu')+cc('packages'):cc(el.dataset.countCat);el.textContent=n?n+(el.tagName==='SMALL'?' parts':''):''});
+  $$('[data-count-all]').forEach(el=>el.textContent=P.length);
+  const BR=new Map(); P.forEach(p=>{if(!p.b)return;const b=BR.get(p.b)||{n:0,img:null,cats:new Set()};b.n++;if(!b.img&&p.img[0])b.img=p.img[0];(Array.isArray(p.c)?p.c:[p.c]).forEach(c=>b.cats.add(c));BR.set(p.b,b)});
+  const brs=[...BR].sort((a,b)=>b[1].n-a[1].n), bu=b=>'shop.html?q='+encodeURIComponent(b);
+  const g=$('[data-brand-grid]'); if(g) g.innerHTML=brs.slice(0,8).map(([b,d])=>`<a class="mb-card" href="${bu(b)}"><span class="mb-img">${d.img?`<img src="${VH.img(d.img,300)}" alt="" loading="lazy" width="300" height="300">`:''}</span><span class="mb-t"><b>${VH.esc(b)}</b><small class="mono">${d.n} part${d.n>1?'s':''} · ${[...d.cats].slice(0,2).map(VH.catName).join(' · ')}</small></span></a>`).join('');
+  const l=$('[data-brand-list]'); if(l) l.innerHTML=brs.slice(8).map(([b,d])=>`<li><a href="${bu(b)}">${VH.esc(b)}<span>${d.n}</span></a></li>`).join('');
+  const ch=$('[data-brand-chips]'); if(ch) ch.innerHTML=brs.map(([b,d])=>`<a href="${bu(b)}">${VH.esc(b)}<span>${d.n}</span></a>`).join('');
+  const pg=document.body.dataset.page||''; $$('.mbar [data-mb]').forEach(a=>{if(a.dataset.mb===pg||(a.dataset.mb==='home'&&pg==='index')||(a.dataset.mb==='shop'&&/shop|category|product/.test(pg)))a.setAttribute('aria-current','page')});
 }
 
 /* ---------- page transitions ---------- */
@@ -418,8 +482,21 @@ function transitions(){
 function loader(){
   const l=$('.loader'); if(!l) return;
   if(sessionStorage.getItem('vh-loaded')||RM){l.remove();return}
-  sessionStorage.setItem('vh-loaded','1'); const n=$('.ld-needle',l), pc=$('.ld-pct',l); const t0=performance.now(); const D=1300;
-  (function f(t){const k=Math.min(1,(t-t0)/D);const e=1-Math.pow(1-k,3);if(n)n.style.transform=`rotate(${-135+e*250}deg)`;if(pc)pc.textContent=Math.round(e*100)+'%';if(k<1)requestAnimationFrame(f);else{l.classList.add('done');setTimeout(()=>l.remove(),700)}})(t0);
+  sessionStorage.setItem('vh-loaded','1'); document.documentElement.style.overflow='hidden';
+  const n=$('.ld-needle',l), pc=$('.ld-pct',l), kmh=$('.ld-kmh',l), gear=$('.ld-gear',l), trail=$('.ld-trail',l), cv=$('.ld-cv',l), x=cv.getContext('2d');
+  const dpr=Math.min(2,devicePixelRatio||1); let W,H; const size=()=>{W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}; size();
+  const dark=VH.theme()==='dark'; const mark=dark?'rgba(245,245,244,.10)':'rgba(14,15,17,.14)'; const smoke=dark?'200,200,205':'120,120,125';
+  const D=2600, t0=performance.now(); let done=false; const marks=[[],[]], puffs=[];
+  const end=()=>{if(done)return;done=true;l.classList.add('done');document.documentElement.style.overflow='';setTimeout(()=>l.remove(),700)};
+  $('.ld-skip',l).onclick=end; addEventListener('keydown',function k(e){if(e.key==='Escape'){end();removeEventListener('keydown',k)}});
+  const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+  (function f(t){ if(done) return; const k=Math.min(1,(t-t0)/D);
+    // rev: blip to redline twice, settle as progress fills
+    const rpm=Math.min(9,.8+6.4*Math.abs(Math.sin(k*Math.PI*2.2))*(1-k*.35)+k*1.2);
+    if(n)n.style.transform=`rotate(${-135+rpm/9*270}deg)`; if(trail)trail.style.strokeDashoffset=100-rpm/9*100;
+    const sp=Math.round(ease(k)*186); if(kmh)kmh.textContent=String(sp).padStart(3,'0'); if(gear)gear.textContent=sp<8?'N':sp<45?'1':sp<80?'2':sp<120?'3':sp<160?'4':'5';
+    if(pc)pc.textContent=Math.round(ease(k)*100)+'%';
+    if(k<1) requestAnimationFrame(f); else setTimeout(end,250); })(t0);
 }
 
 /* ---------- cookie banner (POPIA) ---------- */
@@ -443,16 +520,27 @@ if((navigator.hardwareConcurrency||8)<=4||navigator.connection&&navigator.connec
 
 /* ---------- init ---------- */
 function init(){
-  loader(); smooth(); cursor(); reveals(); tilt(); titleBlock(); dotnav(); mega(); transitions(); bindSearch(); cookies(); VH.bindLeadForm($('#nl-foot'),'newsletter');
+  loader(); smooth(); cursor(); reveals(); tilt(); titleBlock(); mega(); transitions(); bindSearch(); cookies(); VH.bindLeadForm($('#nl-foot'),'newsletter');
   VH.updateCounts(); VH.renderGarage(); VH.renderCompareTray();
   $('#ai-form')?.addEventListener('submit',e=>{e.preventDefault();const i=$('#ai-q');AI.send(i.value);i.value=''});
+  $('.ai-reset')?.addEventListener('click',()=>{$('#ai-log').innerHTML='';AI.log=[];AI.lastPlan=null;AI.welcome();$('#ai-q').focus();VH.track('ai_restart')});
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition, mic=$('.ai-mic');
+  if(SR&&mic){ mic.hidden=false; let rec=null;
+    mic.addEventListener('click',()=>{ if(rec){rec.stop();return} rec=new SR(); rec.lang='en-ZA'; rec.interimResults=true; rec.maxAlternatives=1; const q=$('#ai-q'); mic.classList.add('on'); mic.setAttribute('aria-label','Stop listening'); q.placeholder='Listening…';
+      rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;q.value=t;if(e.results[e.results.length-1].isFinal){AI.send(t);q.value=''}};
+      const stop=()=>{mic.classList.remove('on');mic.setAttribute('aria-label','Speak your question');q.placeholder='e.g. 2022 Golf R, more sound, budget R60k';rec=null};
+      rec.onend=stop; rec.onerror=e=>{stop();if(e.error==='not-allowed')VH.toast('Allow the microphone to use voice')}; try{rec.start()}catch(err){stop()} }); }
   $$('#ai .ai-chips button').forEach(b=>b.addEventListener('click',()=>{const m={find:'Find parts for my car',plan:'Plan a build',fit:'Check fitment',ecu:'ECU & ethanol questions',track:'Track my order',source:'Source a part'}[b.dataset.chip];
     if(b.dataset.chip==='plan'){location.href='plan.html';return}
     if(b.dataset.chip==='find'){const c=VH.garage.active();if(c){location.href='shop.html?fit=1';return}AI.me(m);AI.bot('Tell me your make, model and year — e.g. <i>“2023 BMW M3 G80”</i> — or <button class="red link-u" data-open="garage">set it in My Garage</button>.');return}
     if(b.dataset.chip==='ecu'){AI.me(m);AI.bot(`ECU upgrades (like the <b>bootmod3</b> tunes and VagHaus <b>S100 performance packages</b> we list) remap fuelling, boost and ignition. Ethanol blends need a tune built for them. Rules I stick to: gains are only quoted where the listing states them; tuning must be done by a qualified workshop; it can affect warranty and roadworthiness. <div class="row" style="margin-top:10px"><a class="btn btn-sm" href="ecu.html">ECU & packages</a><a class="btn btn-sm" href="ethanol.html">Ethanol guide</a></div>`);return}
     AI.send(m)}));
   document.addEventListener('vh:garage',VH.refreshFit);
-  const hs=$$('[data-hours]'); const h=VH.hours(); hs.forEach(e=>{e.textContent=h.label;e.dataset.open=h.open});
+  { const ft=$('.foot'); if(ft&&'IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('foot-in',e.isIntersecting)),{rootMargin:'0px 0px -80px 0px'}).observe(ft); }
+  { const g=$('[data-hours-grid] .fh-days'); if(g){ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Africa/Johannesburg'})), td=now.getDay();
+    const D=[['Mon',1],['Tue',2],['Wed',3],['Thu',4],['Fri',5],['Sat',6],['Sun',0]];
+    g.innerHTML=D.map(([n,i])=>{const op=i>=1&&i<=5, t=i===td;return `<div class="fh-d${t?' today':''}${op?'':' shut'}"${t?' aria-current="date"':''}><span class="mono">${n}${t?' · Today':''}</span><b>${op?'09:00 – 18:30':'Closed'}</b></div>`}).join(''); } }
+  const hs=$$('[data-hours]'); const h=VH.hours(); hs.forEach(e=>{e.textContent=h.label;e.dataset.open=h.open}); $$('[data-live]').forEach(e=>e.dataset.open=h.open);
   addEventListener('storage',e=>{if(e.key==='vh-cart'){VH.updateCounts();VH.renderCart()}});
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();

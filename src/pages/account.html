@@ -1,0 +1,60 @@
+<!--{"key":"account","nav":"account","sheet":"VH-16A","name":"ACCOUNT","css":["shop.css"],"scripts":["builds.js","pages.mjs"],"title":"Sign in or create an account","desc":"Your VagHaus Performance account and My Garage — saved cars, builds, wishlist and recently viewed parts. Sign in for orders and saved addresses."}-->
+<section class="acc">
+  <div class="acc-art" aria-hidden="true">
+    <img src="assets/img/gt3-hero34.webp" alt="" width="2400" height="1350">
+    <div class="acc-art-t"><span class="eyebrow" style="color:#fff">VH-16A · Account</span><p class="display">Your<br><span class="red">garage.</span><br>Your orders.</p>
+      <ul class="acc-perks mono"><li>Order history &amp; tracking links</li><li>Saved delivery addresses</li><li>Faster checkout</li><li>Your cars, builds &amp; wishlist</li></ul></div>
+  </div>
+  <div class="acc-main">
+    <nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Account</span></nav>
+    <div class="acc-tabs" role="tablist" aria-label="Account">
+      <button role="tab" id="t-in" aria-controls="p-in" aria-selected="true">Sign in</button>
+      <button role="tab" id="t-up" aria-controls="p-up" aria-selected="false" tabindex="-1">Create account</button>
+      <i class="acc-ind" aria-hidden="true"></i>
+    </div>
+
+    <div class="acc-panel" id="p-in" role="tabpanel" aria-labelledby="t-in">
+      <h1 class="h2">Welcome back.</h1>
+      <p class="lead-s">Sign in with the email you used at checkout.</p>
+      <form class="acc-f" method="post" action="https://vaghausperformance.co.za/account/login" accept-charset="UTF-8" novalidate>
+        <input type="hidden" name="form_type" value="customer_login"><input type="hidden" name="utf8" value="✓">
+        <div class="field"><label for="li-e">Email</label><input class="inp" id="li-e" name="customer[email]" type="email" autocomplete="email" required placeholder="you@email.co.za"><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="li-p">Password</label><div class="pw"><input class="inp" id="li-p" name="customer[password]" type="password" autocomplete="current-password" required minlength="5"><button type="button" class="pw-t" aria-label="Show password">Show</button></div><span class="err" aria-live="polite"></span></div>
+        <div class="row" style="justify-content:space-between"><label class="chk"><input type="checkbox" checked> <span>Keep me signed in</span></label><a class="link-u mono" href="https://vaghausperformance.co.za/account/login#recover">Forgot password?</a></div>
+        <button class="btn btn-red btn-lg acc-go">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="acc-alt">New to VagHaus? <button class="link-u red" data-acc="up">Create an account</button></p>
+    </div>
+
+    <div class="acc-panel" id="p-up" role="tabpanel" aria-labelledby="t-up" hidden>
+      <h1 class="h2">Join the garage.</h1>
+      <p class="lead-s">One account for orders, addresses and your saved builds.</p>
+      <form class="acc-f" method="post" action="https://vaghausperformance.co.za/account" accept-charset="UTF-8" novalidate>
+        <input type="hidden" name="form_type" value="create_customer"><input type="hidden" name="utf8" value="✓">
+        <div class="acc-2"><div class="field"><label for="su-f">First name</label><input class="inp" id="su-f" name="customer[first_name]" autocomplete="given-name" required><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="su-l">Last name</label><input class="inp" id="su-l" name="customer[last_name]" autocomplete="family-name" required><span class="err" aria-live="polite"></span></div></div>
+        <div class="field"><label for="su-e">Email</label><input class="inp" id="su-e" name="customer[email]" type="email" autocomplete="email" required placeholder="you@email.co.za"><span class="err" aria-live="polite"></span></div>
+        <div class="field"><label for="su-p">Password</label><div class="pw"><input class="inp" id="su-p" name="customer[password]" type="password" autocomplete="new-password" required minlength="8"><button type="button" class="pw-t" aria-label="Show password">Show</button></div><div class="pw-meter" aria-hidden="true"><i></i></div><span class="err" aria-live="polite"></span></div>
+        <label class="chk"><input type="checkbox" name="customer[accepts_marketing]" value="true"> <span>Email me restocks and promo codes</span></label>
+        <button class="btn btn-red btn-lg acc-go">Create account <span aria-hidden="true">→</span></button>
+        <p class="mono acc-fine">By creating an account you agree to our <a class="link-u" href="policy.html?p=terms">Terms</a> and <a class="link-u" href="policy.html?p=privacy">Privacy policy (POPIA)</a>.</p>
+      </form>
+      <p class="acc-alt">Already have an account? <button class="link-u red" data-acc="in">Sign in</button></p>
+    </div>
+
+    <div class="acc-quick">
+      <a href="#garage-sec" class="card"><span class="mono">No account needed</span><b>My Garage</b><em>Saved cars, builds &amp; wishlist on this device →</em></a>
+      <a href="https://wa.me/27636912618?text=Hi%20VagHaus%2C%20I%20need%20help%20with%20my%20order" target="_blank" rel="noopener" class="card" data-wa="account"><span class="mono">Order help</span><b>WhatsApp the team</b><em>063 691 2618 · Mon–Fri 09:00–18:30 →</em></a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap gx acct" id="garage-sec" aria-labelledby="gx-h">
+  <div class="gx-head"><div><span class="eyebrow">VH-16B · My Garage · no sign-in needed</span><h2 class="h2" id="gx-h">My <span class="red">Garage.</span></h2><p>Your cars, saved parts and builds — stored on this device. Orders and order history live in your store account above.</p></div><button type="button" class="btn btn-red" data-open="garage">Add a car</button></div>
+  <div class="acct-g">
+    <div class="card acct-c"><div class="row" style="justify-content:space-between"><h3 class="h3">My cars</h3><button type="button" class="btn btn-sm" data-open="garage">Add a car</button></div><div id="acct-cars"></div></div>
+    <div class="card acct-c"><h3 class="h3">Saved builds</h3><div id="acct-builds"></div></div>
+  </div>
+  <div class="gx-sub"><div><span class="eyebrow">Wishlist</span><h3 class="h3">Saved parts</h3></div><a class="btn btn-sm" href="shop.html">Shop parts</a></div><div class="pgrid" id="acct-wish"></div>
+  <div class="gx-sub"><div><span class="eyebrow">History</span><h3 class="h3">Recently viewed</h3></div></div><div class="pgrid" id="acct-recent"></div>
+</section>

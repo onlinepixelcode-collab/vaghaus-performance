@@ -1,17 +1,95 @@
-<!--{"key":"plan","nav":"plan","sheet":"VH-07","name":"PLAN A BUILD","scripts":["pages.mjs"],"title":"Plan a build","desc":"Plan your build: pick your car, your goal and budget, choose parts by system, and get a priced build code to share or quote on WhatsApp."}-->
-<section class="page-head wrap"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Plan a build</span></nav><span class="eyebrow">VH-07 · Plan a build</span><h1 class="h1">Plan the<br><span class="red">build.</span></h1><p class="lead">Car, goal, budget, systems. We pull matching parts from the live catalogue and price it as you go.</p></section>
-<section class="wrap plan" id="plan">
-  <div class="plan-main">
-    <div class="pl-step card" data-pstep="1"><div class="pl-h"><span class="mono">01</span><h2 class="h3">Your car</h2></div><div id="pl-car"></div></div>
-    <div class="pl-step card" data-pstep="2"><div class="pl-h"><span class="mono">02</span><h2 class="h3">The goal</h2></div>
-      <div class="goal-g" role="radiogroup" aria-label="Build goal">
-        <button class="goal" role="radio" aria-checked="false" data-goal="daily"><b>Daily+</b><span>OEM+ looks, sound and response you can live with every day.</span></button>
-        <button class="goal" role="radio" aria-checked="false" data-goal="street"><b>Street</b><span>Aero, intake, exhaust and a tune — the full street package.</span></button>
-        <button class="goal" role="radio" aria-checked="false" data-goal="track"><b>Track</b><span>Cooling, protection, power and chassis for hard laps.</span></button>
-        <button class="goal" role="radio" aria-checked="false" data-goal="show"><b>Show</b><span>Carbon everything, lights and details that stop the meet.</span></button>
-      </div></div>
-    <div class="pl-step card" data-pstep="3"><div class="pl-h"><span class="mono">03</span><h2 class="h3">Budget <output class="mono" id="pl-bv"></output></h2></div><input type="range" id="pl-b" min="5000" max="200000" step="5000" value="60000" aria-label="Budget in rand" class="st-range"><div class="mono prow"><span>R 5,000</span><span>R 200,000+</span></div></div>
-    <div class="pl-step card" data-pstep="4"><div class="pl-h"><span class="mono">04</span><h2 class="h3">Systems &amp; parts</h2></div><div class="pl-sys" id="pl-sys"></div><div id="pl-parts"></div></div>
-  </div>
-  <aside class="plan-sum card" aria-live="polite" id="pl-sum"></aside>
+<!--{"key":"plan","nav":"plan","sheet":"VH-07","name":"PLAN A BUILD","css":["plan.css"],"scripts":["plan.mjs"],"title":"Plan a build","desc":"Plan your build: pick your car from My Garage, set a goal and budget, search and add parts that fit from the live catalogue, then share the build code, save it as a PDF or get a quote from the VagHaus team."}-->
+<section class="page-head wrap pb-head"><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Plan a build</span></nav><span class="eyebrow">VH-07 · Build planner</span><h1 class="h1">Plan the<br><span class="red">build.</span></h1><p class="lead">Pick your car, set a goal and a budget, then add parts that fit from the live catalogue. Share the build code, save it as a PDF or send it to the team for a quote.</p>
+  <ol class="pb-steps mono" aria-label="Steps">
+    <li><button type="button" data-pb-go="pb-car"><b>01</b>Car</button></li>
+    <li><button type="button" data-pb-go="pb-goal"><b>02</b>Goal &amp; budget</button></li>
+    <li><button type="button" data-pb-go="pb-parts"><b>03</b>Parts</button></li>
+    <li><button type="button" data-pb-go="pb-sheet"><b>04</b>Build sheet</button></li>
+    <li><button type="button" data-pb-go="pb-quote"><b>05</b>Quote</button></li>
+  </ol>
 </section>
+
+<section class="wrap pb" id="pb" aria-label="Build planner">
+  <div class="pb-main">
+    <section class="pb-card" id="pb-car" aria-labelledby="pb-car-h">
+      <header class="pb-h"><span class="pb-n mono">01</span><div><h2 class="h3" id="pb-car-h">Your car</h2><p>Everything below is filtered to parts listed for it.</p></div></header>
+      <div id="pb-car-body"></div>
+    </section>
+
+    <section class="pb-card" id="pb-goal" aria-labelledby="pb-goal-h">
+      <header class="pb-h"><span class="pb-n mono">02</span><div><h2 class="h3" id="pb-goal-h">Goal &amp; budget</h2><p>A goal points you at the right systems. You can still add anything.</p></div></header>
+      <div class="pb-goals" role="radiogroup" aria-label="Build goal" id="pb-goals"></div>
+      <div class="pb-budget">
+        <div class="pb-bh"><label for="pb-b" class="mono">Budget</label><output id="pb-bv" for="pb-b" class="pb-bv"></output></div>
+        <input type="range" id="pb-b" min="5000" max="300000" step="2500" value="60000" class="pb-range" aria-describedby="pb-bv">
+        <div class="pb-bq" role="group" aria-label="Quick budgets"></div>
+      </div>
+      <div class="pb-auto"><p><b>Need a starting point?</b> We'll pick one part per system for your goal from listings that name your car, inside your budget. Swap anything after.</p><button type="button" class="btn btn-sm btn-tq" data-pb="auto">Suggest a starter build</button></div>
+    </section>
+
+    <section class="pb-card pb-browse" id="pb-parts" aria-labelledby="pb-parts-h">
+      <header class="pb-h"><span class="pb-n mono">03</span><div><h2 class="h3" id="pb-parts-h">Find &amp; add parts</h2><p>Search by part, brand, part number or chassis code, or browse by system.</p></div></header>
+      <div class="pb-search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <label class="sr" for="pb-q">Search parts</label>
+        <input id="pb-q" type="search" placeholder="Search parts, brands, G80, S58…" autocomplete="off" enterkeyhint="search">
+        <button type="button" class="pb-qx" data-pb="qclear" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="pb-sys" id="pb-sys" role="group" aria-label="Filter by system"></div>
+      <div class="pb-tools">
+        <div class="pb-tool"><label for="pb-brand" class="mono">Brand</label><select id="pb-brand" class="sel"></select></div>
+        <div class="pb-tool"><label for="pb-fitf" class="mono">Fitment</label><select id="pb-fitf" class="sel"><option value="fits">Fits + check fitment</option><option value="ok">Confirmed for my car</option><option value="all">Show everything</option></select></div>
+        <div class="pb-tool"><label for="pb-sort" class="mono">Sort</label><select id="pb-sort" class="sel"><option value="rec">Recommended</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="new">Newest</option></select></div>
+      </div>
+      <p class="pb-count mono" id="pb-count" aria-live="polite"></p>
+      <ul class="pb-res" id="pb-res"></ul>
+      <div class="pb-more" id="pb-more"></div>
+    </section>
+  </div>
+
+  <aside class="pb-side" id="pb-sheet" aria-labelledby="pb-sheet-h">
+    <div class="pb-sheet" data-lenis-prevent>
+      <div class="pb-sh-top">
+        <span class="mono pb-sh-eb" id="pb-sh-eb">Build sheet</span>
+        <h2 class="h3" id="pb-sheet-h">Your build</h2>
+        <p class="pb-sh-car" id="pb-sh-car"></p>
+      </div>
+      <div class="pb-meter" id="pb-meter" aria-live="polite"></div>
+      <div class="pb-list" id="pb-list"></div>
+      <div class="pb-acts" id="pb-acts"></div>
+      <div class="pb-saved" id="pb-saved"></div>
+    </div>
+  </aside>
+</section>
+
+<section class="wrap pb-q" id="pb-quote" aria-labelledby="pb-quote-h">
+  <div class="pb-q-in">
+    <div class="pb-q-intro">
+      <span class="pb-n mono">05</span>
+      <h2 class="h2" id="pb-quote-h">Get a<br><span class="red">quote.</span></h2>
+      <p class="lead">Send the build to the team. We check fitment against your car, confirm stock and pricing, and come back to you the way you prefer.</p>
+      <ul class="pb-q-pts mono"><li>Full parts list goes with your request</li><li>Confirmation email to you</li><li>Replies Mon–Fri 09:00–18:30</li></ul>
+      <div class="pb-q-sum" id="pb-q-sum"></div>
+    </div>
+    <div class="pb-q-form">
+      <form id="pb-form" class="pb-form" novalidate>
+        <div class="pb-fg">
+          <div class="field"><label for="pf-name">Name</label><input class="inp" id="pf-name" name="name" autocomplete="name" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="pf-email">Email</label><input class="inp" id="pf-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="pf-phone">Phone / WhatsApp</label><input class="inp" id="pf-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" aria-live="polite"></span></div>
+          <div class="field"><label for="pf-car">Car</label><input class="inp" id="pf-car" name="car" placeholder="e.g. BMW M3 G80 2022"><span class="err" aria-live="polite"></span></div>
+          <fieldset class="field pb-pref"><legend>Preferred contact</legend>
+            <div class="pb-seg"><label><input type="radio" name="contact" value="WhatsApp" checked><span>WhatsApp</span></label><label><input type="radio" name="contact" value="Phone call"><span>Call</span></label><label><input type="radio" name="contact" value="Email"><span>Email</span></label></div>
+          </fieldset>
+          <div class="field"><label for="pf-when">Timing</label><select class="sel" id="pf-when" name="timing"><option>Just pricing for now</option><option>As soon as possible</option><option>Within a month</option><option>In 1–3 months</option></select></div>
+          <div class="field pb-full"><label for="pf-notes">Notes</label><textarea class="inp" id="pf-notes" name="notes" rows="4" placeholder="VIN, colour choices, current mods, anything we should know"></textarea></div>
+        </div>
+        <p class="pb-legal">We use these details only to reply to this quote. See our <a class="red link-u" href="policy.html?p=privacy">POPIA privacy notice</a>.</p>
+        <button class="btn btn-red pb-send" type="submit">Send build for a quote</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="pb-bar" id="pb-bar" aria-live="polite"></div>
+<div class="pb-print" id="pb-print" aria-hidden="true"></div>

@@ -1,0 +1,10 @@
+
+<!-- 5.6 Turntable showcase -->
+<section class="tt" id="tt" data-dot="Turntable" aria-labelledby="tt-h">
+  <div class="tt-bg"></div>
+  <div class="tt-ghost ghost" aria-hidden="true">G82</div>
+  <div class="tt-stage"><canvas class="tt-canvas" aria-label="Rotating 3D car — drag the scrubber to rotate" data-cursor="drag"></canvas><img class="tt-poster" src="assets/img/m4-hero34.webp" alt="" width="2400" height="1350" loading="lazy"></div>
+  <div class="tt-top wrap"><div><span class="eyebrow" style="color:rgba(255,255,255,.75)">VH-01.6 · Featured builds</span><h2 id="tt-h" class="h1" data-tt-name>Carbon street</h2><p class="mono tt-sub" data-tt-sub></p></div></div>
+  <ol class="tt-list" aria-label="Featured builds"></ol>
+  <div class="tt-scrub wrap"><label class="mono" for="tt-range">Rotate</label><input id="tt-range" type="range" min="0" max="360" value="30" aria-label="Rotate the car"><span class="mono tt-deg">030°</span></div>
+  <div class="tt-bar wrap"><div class="tt-specs"></div></div>

@@ -1,6 +1,6 @@
 <!--{"key":"home","nav":"home","sheet":"VH-01","name":"HOME","three":true,"scripts":["builds.js","home.mjs"],"title":"","desc":"VagHaus Performance — South Africa's enthusiast store for VW, Audi, BMW and Mercedes-Benz performance parts: aero & carbon, intakes, exhausts, ECU upgrades, ethanol. Nationwide delivery."}-->
 <!-- 5.7 Drift intro (first visit only) -->
-<div class="drift" id="drift" hidden aria-hidden="true"><canvas></canvas><button class="btn btn-sm drift-skip" type="button">Skip intro</button></div>
+
 
 <!-- 5.1 IGNITION → THE BUILD -->
 <section class="hero" id="hero" data-dot="Ignition" aria-label="Ignition — the build">
@@ -8,14 +8,14 @@
     <div class="hero-stage" aria-hidden="true">
       <div class="hexbg hero-hex"></div>
       <div class="hero-fallback">
-        <img class="hf-lines" src="assets/img/m4-hero34-lines.webp" alt="" width="2400" height="1350">
-        <img class="hf-photo" src="assets/img/m4-hero34.webp" alt="" width="2400" height="1350">
-        <img class="hf-rear" src="assets/img/m4-rear34.webp" alt="" width="2400" height="1350">
+        <img class="hf-lines" src="assets/img/ts-hero34-lines.webp" alt="" width="2400" height="1350">
+        <img class="hf-photo" src="assets/img/ts-hero34.webp" alt="" width="2400" height="1350">
+        <img class="hf-rear" src="assets/img/ts-rear34.webp" alt="" width="2400" height="1350">
       </div>
       <canvas class="hero-canvas"></canvas>
       <svg class="hero-dims" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><g class="dim-g" stroke="currentColor" fill="none" stroke-width="1">
         <path d="M250 760H1350M250 745v30M1350 745v30"/><path d="M1440 300V700M1425 300h30M1425 700h30"/>
-      </g><g class="dim-t" font-family="JetBrains Mono" font-size="13" fill="currentColor" letter-spacing="1"><text x="800" y="790" text-anchor="middle">L 4 794 MM · WB 2 857 MM</text><text x="1465" y="505" transform="rotate(90 1465 505)" text-anchor="middle">H 1 393 MM</text></g></svg>
+      </g><g class="dim-t" font-family="JetBrains Mono" font-size="13" fill="currentColor" letter-spacing="1"><text x="800" y="790" text-anchor="middle">L 4 573 MM · WB 2 457 MM</text><text x="1465" y="505" transform="rotate(90 1465 505)" text-anchor="middle">H 1 279 MM</text></g></svg>
       <div class="hero-labels"></div>
       <svg class="hero-dyno" viewBox="0 0 1600 400" preserveAspectRatio="none"><defs><linearGradient id="hdy" x1="0" x2="1"><stop offset="0" stop-color="#2B4BFF"/><stop offset=".55" stop-color="#8A3FFC"/><stop offset="1" stop-color="#E0A63A"/></linearGradient></defs><path id="hdyp" d="M0 380 C 220 370, 360 300, 520 210 S 860 70, 1100 64 S 1450 120, 1600 190" fill="none" stroke="url(#hdy)" stroke-width="3"/><path id="hdyt" d="M0 392 C 260 388, 430 340, 640 280 S 980 180, 1200 176 S 1500 200, 1600 230" fill="none" stroke="#E1251B" stroke-width="1.5" stroke-dasharray="5 7"/></svg>
     </div>
@@ -26,7 +26,7 @@
       <div class="hc hc-4"><span class="eyebrow">Stage 04 · Assemble</span><p class="h2">Carbon. Titanium.<br>Bolt-on precision.</p></div>
       <div class="hc hc-5"><span class="eyebrow">Stage 05 · Run</span><h2 class="display">Driven by<br><span class="red">passion.</span></h2><div class="row" style="margin-top:28px"><button class="btn btn-red mag" data-open="garage">Shop by vehicle <span class="k"></span></button><button class="btn btn-tq" data-ai>Ask VagHaus</button></div></div>
     </div>
-    <div class="hero-hud mono" aria-hidden="true"><span class="hud-stage">STAGE 01 / 05 · DARK</span><span class="hud-model">RENDER · BMW M4 G82 · VISUAL ONLY</span></div>
+    <div class="hero-hud mono" aria-hidden="true"><span class="hud-stage">STAGE 01 / 05 · DARK</span><span class="hud-model">RENDER · <span data-hud-car>PORSCHE 911 TURBO S (992)</span> · VISUAL ONLY</span></div>
     <div class="hero-scroll mono" aria-hidden="true"><i></i>Scroll to ignite</div>
   </div>
 </section>
@@ -35,6 +35,7 @@
 <section class="fitbar-sec" id="fit" data-dot="My Garage" aria-labelledby="fit-h">
   <div class="wrap"><div class="fitbar frost rv">
     <div class="fb-head"><span class="eyebrow">VH-01.2 · My Garage</span><h2 id="fit-h" class="h3">What are you driving?</h2><p class="fb-active mono" data-fb-active></p></div>
+    <div class="fb-quick" role="group" aria-label="Popular cars, one tap"><span class="mono fb-ql">Popular</span><div class="fb-chips" data-fb-quick></div></div>
     <div data-fitform></div>
     <p class="fb-vin mono">Not sure? <a class="red link-u" href="https://wa.me/27636912618?text=Hi%20VagHaus%2C%20please%20confirm%20fitment.%20My%20VIN%20%2F%20registration%20is%3A%20" target="_blank" rel="noopener" data-wa="vin">Search by VIN / registration →</a> the team confirms fitment.</p>
   </div></div>
@@ -56,85 +57,181 @@
   </div>
 </section>
 
-<!-- 5.3 Your cursor is the only light -->
-<section class="torch" id="torch" data-dot="Torch" aria-labelledby="torch-h" data-cursor="torch">
-  <div class="torch-head wrap"><span class="eyebrow">VH-01.5 · Night garage</span><h2 id="torch-h" class="h1">Your cursor is<br>the only light.</h2><p class="lead torch-hint">Move the light across the car. Hotspots glow when you find them. <span class="kb">Keyboard: Tab through the parts.</span></p></div>
-  <div class="torch-stage">
-    <img src="assets/img/m4-rear34.webp" alt="Rear three-quarter render of a BMW M4 G82 in a dark garage, used to locate G80/G82 parts" width="2400" height="1350" loading="lazy">
-    <div class="torch-dark"></div>
-    <div class="torch-spots"></div>
-    <div class="torch-card frost" hidden role="dialog" aria-label="Part details"></div>
+<!-- Best sellers / Featured / New in -->
+<section class="sec picks-sec" data-dot="Shop" aria-labelledby="pk-h">
+  <div class="wrap">
+    <div class="sec-head pk-head"><div><span class="eyebrow">VH-05B · The catalogue</span><h2 id="pk-h" class="h1" style="margin-top:14px">Shop the<br>garage floor.</h2></div>
+      <div class="pk-tabs" role="tablist" aria-label="Product lists"><button role="tab" aria-selected="true" data-pk="best">Best sellers</button><button role="tab" aria-selected="false" data-pk="feat">Featured</button><button role="tab" aria-selected="false" data-pk="new">New in</button><i class="pk-ind" aria-hidden="true"></i></div></div>
+    <div class="pk-rail" data-pk-rail></div>
+    <div class="pk-foot"><div class="pk-nav"><button class="pk-btn" data-pk-prev aria-label="Previous products">←</button><button class="pk-btn" data-pk-next aria-label="Next products">→</button></div><span class="pk-prog" aria-hidden="true"><i></i></span><a class="btn btn-tq" data-pk-all href="shop.html">View all</a></div>
   </div>
-  <p class="wrap mono torch-note">Studio render — not a customer car. Parts listed for BMW G80 / G82.</p>
 </section>
 
-<!-- 5.6 Turntable showcase -->
-<section class="tt" id="tt" data-dot="Turntable" aria-labelledby="tt-h">
-  <div class="tt-bg"></div>
-  <div class="tt-ghost ghost" aria-hidden="true">G82</div>
-  <div class="tt-stage"><canvas class="tt-canvas" aria-label="Rotating 3D car — drag the scrubber to rotate" data-cursor="drag"></canvas><img class="tt-poster" src="assets/img/m4-hero34.webp" alt="" width="2400" height="1350" loading="lazy"></div>
-  <div class="tt-top wrap"><div><span class="eyebrow" style="color:rgba(255,255,255,.75)">VH-01.6 · Featured builds</span><h2 id="tt-h" class="h1" data-tt-name>Carbon street</h2><p class="mono tt-sub" data-tt-sub></p></div></div>
-  <ol class="tt-list" aria-label="Featured builds"></ol>
-  <div class="tt-scrub wrap"><label class="mono" for="tt-range">Rotate</label><input id="tt-range" type="range" min="0" max="360" value="30" aria-label="Rotate the car"><span class="mono tt-deg">030°</span></div>
-  <div class="tt-bar wrap"><div class="tt-specs"></div></div>
+<!-- Brands we stock -->
+<section class="sec brands-sec" data-dot="Brands" aria-labelledby="br-h">
+  <div class="wrap"><div class="sec-head"><div><span class="eyebrow">VH-05C · Brands we stock</span><h2 id="br-h" class="h1" style="margin-top:14px">The names<br>behind the parts.</h2></div><a class="btn btn-tq" href="brands.html">All brands</a></div></div>
+  <div class="bw" data-brand-wall></div>
+</section>
+
+<!-- 5.3 Your cursor is the only light -->
+<section class="torch" id="torch" data-dot="Torch" aria-labelledby="torch-h" data-cursor="torch">
+  <div class="torch-head wrap">
+    <div><span class="eyebrow">VH-01.5 · Night garage</span><h2 id="torch-h" class="h1">Your cursor is<br>the only light.</h2></div>
+    <div class="torch-count" aria-live="polite"><span class="mono">Parts found</span><b><i data-found>0</i><small>/<span data-total>9</span></small></b><span class="torch-bar"><i data-found-bar></i></span></div>
+  </div>
+  <div class="torch-grid wrap">
+    <div class="torch-stage">
+      <div class="torch-amb" aria-hidden="true"><span class="tlamp t1"></span><span class="tlamp t2"></span><span class="tlamp t3"></span><span class="floor"></span></div>
+      <img class="torch-car" src="assets/img/ts-rear-crop.webp" alt="Rear three-quarter studio render of a Porsche 911 Turbo S in a dark garage, used to explore part categories" width="1600" height="860" loading="lazy">
+      <img class="torch-refl" src="assets/img/ts-rear-crop.webp" alt="" aria-hidden="true" width="1600" height="860" loading="lazy">
+      <div class="torch-dark"></div>
+      <div class="torch-spots"></div>
+      <div class="torch-hud mono" aria-hidden="true"><span>LAMP <b data-lx>000</b> · <b data-ly>000</b></span><span>911 TURBO S · 992</span></div>
+    </div>
+    <aside class="torch-panel" aria-label="Parts on this car">
+      <p class="torch-hint">Move the light over the car. Each part lights up when you find it. <span class="kb">Or pick one from the list.</span></p>
+      <ol class="torch-list" data-torch-list></ol>
+      <div class="torch-detail" data-torch-detail hidden></div>
+      <button class="btn btn-sm torch-lights" data-lights aria-pressed="false">Turn the lights on</button>
+    </aside>
+  </div>
+  <p class="wrap mono torch-note">Studio render, not a customer car. Each part opens that category in the catalogue.</p>
 </section>
 
 <!-- 5.4 The heart, uncovered -->
 <section class="xray" id="xray" data-dot="X-ray" aria-labelledby="xr-h">
   <div class="xray-pin">
-    <div class="wrap xray-head"><span class="eyebrow">VH-01.7 · S58 · the heart, uncovered</span><h2 id="xr-h" class="h1">The heart,<br><span class="heat-txt">uncovered.</span></h2></div>
+    <div class="wrap xray-head">
+      <div><span class="eyebrow">VH-01.7 · S58 · the heart, uncovered</span><h2 id="xr-h" class="h1">The heart,<br><span class="heat-txt">uncovered.</span></h2></div>
+      <dl class="xr-stats"><div><dt class="mono">Engine</dt><dd>2,993<small>cc</small></dd><dd class="mono">Twin-turbo I6</dd></div><div><dt class="mono">Power</dt><dd>375<small>kW</small></dd><dd class="mono">M4 Competition</dd></div><div><dt class="mono">Torque</dt><dd>650<small>Nm</small></dd><dd class="mono">84 × 90 mm bore × stroke</dd></div></dl>
+    </div>
     <div class="xray-stage">
       <img class="xr-photo" src="assets/img/m4-side.webp" alt="" width="2400" height="1000" loading="lazy">
       <img class="xr-lines" src="assets/img/m4-side-lines.webp" alt="" width="2400" height="1000" loading="lazy">
       <img class="xr-sys" src="assets/img/m4-side-systems.webp" alt="X-ray side view showing engine, intake, intercooler, exhaust, brakes and suspension" width="2400" height="1000" loading="lazy">
-      <div class="xr-callouts"></div>
+      <span class="xr-scan" aria-hidden="true"></span>
+      <div class="xr-callouts" aria-hidden="true"></div>
     </div>
-    <div class="wrap xray-specs mono"><span><b>2 993 cc</b> twin-turbo I6</span><span><b>84 × 90 mm</b> bore × stroke</span><span><b>375 kW · 650 Nm</b> M4 Competition</span><span class="xr-note">OEM figures, BMW M4 Competition (G82). Gains are only quoted where a product listing states them.</span></div>
+    <div class="wrap xr-foot"><ol class="xr-legend"></ol><p class="xr-note mono">OEM figures: BMW M4 Competition (G82). Gains are only quoted where a product listing states them.</p></div>
   </div>
 </section>
 
-<!-- Build gallery teaser + Studio + Plan -->
-<section class="sec" data-dot="Build" aria-labelledby="bld-h">
+<!-- Plan it. See it. Build it. -->
+<section class="pbx" aria-labelledby="bld-h">
   <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">VH-08 · VH-07 · VH-07B</span><h2 id="bld-h" class="h1" style="margin-top:14px">Plan it. See it.<br>Build it.</h2></div></div>
-    <div class="trio">
-      <a class="trio-card big tilt" href="studio.html" data-cursor="view"><img src="assets/img/m4-hero34.webp" alt="" loading="lazy" width="2400" height="1350"><div class="tc-in"><span class="eyebrow">VH-07B · The Studio</span><h3 class="h2">See it on your car in 3D</h3><p>Paint, carbon roof, calipers, wheels, stance — and the real parts list, priced live from the catalogue.</p><span class="btn btn-red">Open the Studio <span class="k"></span></span></div></a>
-      <a class="trio-card tilt" href="plan.html" data-cursor="view"><img class="bpimg" src="assets/img/m4-side-lines.webp" alt="" loading="lazy" width="2400" height="1000"><div class="tc-in"><span class="eyebrow">VH-07 · Plan a build</span><h3 class="h3">Daily+ · Street · Track · Show</h3><p>Pick a goal, add parts by system, get a shareable build code and a quote.</p><span class="btn btn-tq">Plan a build</span></div></a>
-      <a class="trio-card tilt" href="builds.html" data-cursor="view"><img src="assets/img/m4-rear34.webp" alt="" loading="lazy" width="2400" height="1350"><div class="tc-in"><span class="eyebrow">VH-08 · Build gallery</span><h3 class="h3">Pull the cover off</h3><p>Concept builds from the Studio — and soon, your builds from @vaghaus_sa.</p><span class="btn btn-tq">See the builds</span></div></a>
+    <div class="pbx-head">
+      <div><span class="eyebrow">VH-07 · From idea to invoice</span><h2 id="bld-h" class="h1">Plan it. See it.<br><span class="red">Build it.</span></h2></div>
+      <div class="pbx-hr"><p class="lead">Three tools, one build. Start with a goal, see it on the car, then get the real parts list priced from the catalogue.</p>
+        <div class="pbx-steps mono" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
+    </div>
+    <div class="pbx-rail">
+      <article class="pbx-p is-on" data-i="0" tabindex="0" aria-labelledby="pbx-t0">
+        <span class="pbx-v mono" aria-hidden="true" data-t="Plan it"><b>01</b></span>
+        <div class="pbx-body">
+          <div class="pbx-vis pbx-plan" aria-hidden="true">
+            <img src="assets/img/ts-hero34-lines.webp" alt="" loading="lazy" width="2400" height="1350">
+            <div class="pbx-goals"><span>Daily+</span><span class="on">Street</span><span>Track</span><span>Show</span><span>Sound</span></div>
+            <div class="pbx-code mono"><span>Build code</span><b>VH·STREET·<em data-pbx-code>4KX2</em></b><span>Share · quote · PDF</span></div>
+          </div>
+          <div class="pbx-txt"><span class="pbx-n">01</span><span class="eyebrow">Plan a build</span><h3 id="pbx-t0">Pick a goal.</h3><p>Daily+, Street, Track, Show or Sound. Search the catalogue, add parts system by system and keep an eye on your budget.</p><a class="btn btn-red" href="plan.html">Plan a build →</a></div>
+        </div>
+      </article>
+      <article class="pbx-p" data-i="1" tabindex="0" aria-labelledby="pbx-t1">
+        <span class="pbx-v mono" aria-hidden="true" data-t="See it"><b>02</b></span>
+        <div class="pbx-body">
+          <div class="pbx-vis pbx-see">
+            <img class="pbx-car" src="assets/img/ts-hero34.webp" alt="Porsche 911 Turbo S render in the Studio" loading="lazy" width="2400" height="1350">
+            <div class="pbx-sw" role="group" aria-label="Try a paint colour"><button type="button" class="on" style="--c:#E1251B" data-f="none" aria-label="Red"></button><button type="button" style="--c:#1F4FD8" data-f="hue-rotate(220deg) saturate(1.1)" aria-label="Blue"></button><button type="button" style="--c:#2E8B57" data-f="hue-rotate(115deg) saturate(.7)" aria-label="Green"></button><button type="button" style="--c:#E0A63A" data-f="hue-rotate(38deg) brightness(1.12)" aria-label="Gold"></button><button type="button" style="--c:#16171a" data-f="saturate(0) brightness(.42) contrast(1.2)" aria-label="Black"></button><button type="button" style="--c:#e9e9e6" data-f="saturate(0) brightness(1.55)" aria-label="White"></button></div>
+          </div>
+          <div class="pbx-txt"><span class="pbx-n">02</span><span class="eyebrow">The Studio · 3D</span><h3 id="pbx-t1">See it on the car.</h3><p>Paint, finish, calipers, wheels and stance on a real-time 3D car. Save it to your garage, print a build sheet or ask for a quote.</p><a class="btn btn-red" href="studio.html">Open the Studio →</a></div>
+        </div>
+      </article>
+      <article class="pbx-p" data-i="2" tabindex="0" aria-labelledby="pbx-t2">
+        <span class="pbx-v mono" aria-hidden="true" data-t="Build it"><b>03</b></span>
+        <div class="pbx-body">
+          <div class="pbx-vis pbx-build">
+            <div class="pbx-list"><div class="pbx-lh mono"><span>Example parts list</span><span>Live prices</span></div><ul data-pbs-list></ul><div class="pbx-tot"><span class="mono">Total</span><b data-pbs-total>—</b></div></div>
+          </div>
+          <div class="pbx-txt"><span class="pbx-n">03</span><span class="eyebrow">Parts list &amp; quote</span><h3 id="pbx-t2">Build it for real.</h3><p>Every part links to a live product with its price. Order online, or send the list to the team on WhatsApp for fitment.</p><a class="btn btn-red" href="builds.html">See the builds →</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- Ethanol & ECU band -->
-<section class="band" data-dot="ECU & Ethanol" aria-labelledby="band-h">
+<section class="band band-red" data-dot="ECU & Ethanol" aria-labelledby="band-h">
   <div class="wrap band-in">
-    <div><span class="eyebrow">VH-11 · VH-12</span><h2 id="band-h" class="h1" style="margin:14px 0 18px">ECU &amp; <span class="heat-txt">ethanol.</span></h2>
-      <p class="lead">bootmod3 tunes, VagHaus S100 performance packages and E95 ethanol — supplied by VagHaus, installed by qualified workshops.</p>
-      <div class="row" style="margin-top:24px"><a class="btn btn-red" href="ecu.html">ECU &amp; packages</a><a class="btn btn-tq" href="ethanol.html">Ethanol &amp; flex-fuel</a></div></div>
-    <div class="dyno card" id="dyno">
-      <div class="row" style="justify-content:space-between"><span class="mono">VAGHAUS S100 · S58 PACKAGE</span><span class="mono" style="color:var(--meta)">AS LISTED</span></div>
-      <svg viewBox="0 0 600 300" class="dyno-svg">
-        <g class="dgrid"></g>
-        <path class="drawme" d="M30 270 C 120 250, 180 160, 260 120 S 420 70, 570 86" fill="none" stroke="var(--meta)" stroke-width="2" stroke-dasharray="4 6"/>
-        <path class="drawme" d="M30 270 C 120 240, 170 120, 250 78 S 420 26, 570 40" fill="none" stroke="url(#fdyno)" stroke-width="3"/>
-      </svg>
-      <div class="dyno-k"><div><span class="mono">Listed gain</span><b class="tabnum" data-count="90">+90</b><span class="mono">kW</span></div><div><span class="mono">Listed gain</span><b class="tabnum" data-count="140">+140</b><span class="mono">Nm</span></div><div><span class="mono">This option</span><b class="tabnum">R 38,500</b></div></div>
-      <p class="mono" style="margin:10px 0 0;color:var(--meta)">Curve is illustrative. Gains as stated on the VagHaus S100 BMW S58 Performance Package listing, option “+90kW +140Nm + Pedal Box + APP” (intake + RaceChip module). Packages from R 25,500.</p>
+    <div><span class="eyebrow">VH-11 · VH-12 · Software</span><h2 id="band-h" class="h1" style="margin:14px 0 18px">ECU &amp;<br>ethanol.</h2>
+      <p class="lead">bootmod3 tunes, VagHaus S100 performance packages and E95 ethanol, supplied by VagHaus and installed by qualified workshops.</p>
+      <div class="dyno-k"><div><span class="mono">Listed gain</span><b class="tabnum">+90<small>kW</small></b></div><div><span class="mono">Listed gain</span><b class="tabnum">+140<small>Nm</small></b></div><div><span class="mono">This option</span><b class="tabnum">R 38,500</b></div></div>
+      <div class="row" style="margin-top:26px"><a class="btn btn-ink" href="ecu.html">ECU &amp; packages</a><a class="btn btn-tq btn-onred" href="ethanol.html">Ethanol &amp; flex-fuel</a></div></div>
+    <figure class="dyno2" id="dyno">
+      <figcaption class="d2-head"><span class="mono">VagHaus S100 · BMW S58 · G8x M3/M4 Competition</span><span class="d2-leg"><i class="lg-s"></i>Stock <i class="lg-t"></i>S100</span></figcaption>
+      <div class="d2-chart" data-dyno2 role="img" aria-label="Dyno style chart. Stock 375 kW and 650 Nm. With the S100 package 465 kW and 790 Nm."></div>
+      <p class="d2-note mono">Stock figures: BMW, G80/G82 M3/M4 Competition (375 kW, 650 Nm). Gains as stated on the VagHaus S100 S58 package listing, option “+90kW +140Nm + Pedal Box + APP”. Curve shape is illustrative; peaks match the listed figures. Packages from R 25,500.</p>
+    </figure>
+  </div>
+</section>
+
+<!-- Stock vs Stage: rev the dash -->
+<section class="sec rev" id="rev" data-dot="Stock vs Stage" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="rev-head"><div><span class="eyebrow">VH-13 · Stock vs Stage</span><h2 id="rev-h" class="h1" style="margin-top:14px">Stock vs <span class="red">stage.</span></h2></div>
+      <p class="lead">Enter your car. Mark what is already fitted and what you want next, then hold the pedal or run a dyno pull and watch the power and torque curves draw live.</p></div>
+    <div class="rev-dash" data-rev-dash>
+      <div class="rev-top">
+        <div class="rev-pick" data-rev-pick>
+          <label><span class="mono">Make</span><select data-k="make" aria-label="Make"></select></label>
+          <label><span class="mono">Model</span><select data-k="model" aria-label="Model"></select></label>
+          <label><span class="mono">Chassis</span><select data-k="ch" aria-label="Chassis"></select></label>
+          <label><span class="mono">Version</span><select data-k="var" aria-label="Version"></select></label>
+          <button type="button" class="rev-gar mono" data-rev-gar hidden>Use my garage car</button>
+        </div>
+        <button type="button" class="rev-snd mono" data-rev-snd aria-pressed="false">Sound off</button>
+      </div>
+      <div class="rev-main">
+        <div class="rev-dyno">
+          <div class="rev-id"><span class="mono rev-car" data-rev-name></span><span class="mono rev-fac" data-rev-fac></span></div>
+          <div class="rev-leg"><span class="lg-s"><i></i>Stock <b data-l="s"></b></span><span class="lg-b"><i></i>Now <b data-l="b"></b></span><span class="lg-a"><i></i>With wants <b data-l="a"></b></span></div>
+          <div class="rev-cvw"><canvas class="rev-cv" data-rev-cv role="img" aria-label="Power and torque against engine speed: stock, your car now, and with the parts you want"></canvas></div>
+          <p class="rev-read mono" data-rev-read></p>
+        </div>
+        <div class="rev-side">
+          <div class="rev-gauges">
+            <figure class="rev-g rev-g-sm" data-g="kw"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>kW</small><span class="mono" data-s></span></figcaption></figure>
+            <figure class="rev-g rev-g-lg" data-g="rpm"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>rpm</small><span class="mono rev-shift">SHIFT</span></figcaption></figure>
+            <figure class="rev-g rev-g-sm" data-g="nm"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>Nm</small><span class="mono" data-s></span></figcaption></figure>
+          </div>
+          <div class="rev-ctl">
+            <button type="button" class="rev-start" data-rev-start aria-pressed="false"><span class="mono">Engine</span><b>Start</b><span class="mono">Stop</span></button>
+            <button type="button" class="rev-pedal" data-rev-pedal aria-label="Hold to rev"><span class="rev-pad" aria-hidden="true"></span><span class="mono">Hold to rev</span></button>
+            <div class="rev-act"><button type="button" class="btn btn-red rev-pull" data-rev-pull>Dyno pull</button>
+              <div class="rev-delta" aria-live="polite"><span class="mono">Your wants add</span><b class="tabnum" data-rev-dkw>+0 kW</b><b class="tabnum" data-rev-dnm>+0 Nm</b></div></div>
+          </div>
+        </div>
+      </div>
     </div>
+    <div class="rev-parts">
+      <div><div class="rev-lh"><b>Upgrades with a listed gain</b><span class="mono">Fitted = already on the car · Want = your next step</span></div>
+        <div class="rev-list" data-rev-parts></div><div class="rev-also" data-rev-also></div></div>
+      <aside class="rev-sum"><span class="mono">Your build</span>
+        <div class="rs-row"><span>Stock</span><b data-s="s"></b></div><div class="rs-row"><span>Now</span><b data-s="b"></b></div><div class="rs-row rs-a"><span>With wants</span><b data-s="a"></b></div>
+        <div class="rs-tot"><span class="mono">Wanted parts</span><b class="tabnum" data-rev-total>R 0</b></div>
+        <div class="row"><button type="button" class="btn btn-red" data-rev-add disabled>Add wanted to cart</button><a class="btn btn-tq" href="plan.html">Plan this build</a></div>
+        <div class="rev-tip" data-rev-tip></div></aside>
+    </div>
+    <p class="rev-note mono">Factory figures are the manufacturers' published peak power and torque; regional specs can differ. Gains are the figures each product listing states (bhp converted to kW, 1 bhp = 0.746 kW; where a range is listed we use the top figure), added together when you pick more than one. The curve is shaped from those peak figures, not measured on a dyno, and the rev range is approximate. We confirm real gains on our dyno.</p>
   </div>
 </section>
 
 <!-- Why VagHaus -->
-<section class="sec" data-dot="Why VagHaus" aria-labelledby="why-h">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="eyebrow">VH-14 · Why VagHaus</span><h2 id="why-h" class="h1" style="margin-top:14px">Performance isn't optional.<br><span class="red">It's a lifestyle.</span></h2></div></div>
-    <div class="why">
-      <div class="why-i rv"><span class="mono">01</span><h3 class="h3">Trusted brands</h3><p>Parts from authorised distributors and trusted suppliers — Aero Republic, ARMASPEED, ArmorExtend, MST, bootmod3, Wagner Tuning and more.</p></div>
-      <div class="why-i rv"><span class="mono">02</span><h3 class="h3">Nationwide delivery</h3><p>Shipped across South Africa with our courier partners. Track every order end to end.</p></div>
-      <div class="why-i rv"><span class="mono">03</span><h3 class="h3">Local + international</h3><p>Stock sourced locally and internationally — and we'll source what isn't listed.</p></div>
-      <div class="why-i rv"><span class="mono">04</span><h3 class="h3">VIN fitment help</h3><p>Send your VIN or registration and we'll confirm fitment before you order.</p></div>
-      <div class="why-i rv"><span class="mono">05</span><h3 class="h3">Enthusiast support</h3><p>Daily driver, weekend project or full build — real people on WhatsApp, Mon–Fri 09:00–18:30.</p></div>
-    </div>
+<section class="sec wy" data-dot="Why VagHaus" aria-labelledby="why-h">
+  <div class="wrap wy-grid">
+    <div class="wy-side"><span class="eyebrow">VH-14 · Why VagHaus</span><h2 id="why-h" class="h1" style="margin-top:14px">Performance isn't optional.<br><span class="red">It's a lifestyle.</span></h2>
+      <p class="lead">A parts store run by people who build cars. Here is what that means when you order.</p>
+      <div class="row" style="margin-top:24px"><a class="btn btn-red" href="story.html">Our story</a><a class="btn btn-tq" href="contact.html">Talk to us</a></div></div>
+    <ol class="wy-list"><li class="wy-c" style="--i:0"><span class="wy-n">01</span><svg class="wy-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Trusted brands</h3><p>Parts from authorised distributors and trusted suppliers: Aero Republic, ARMASPEED, ArmorExtend, MST, bootmod3, Wagner Tuning and more.</p></li><li class="wy-c" style="--i:1"><span class="wy-n">02</span><svg class="wy-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg><h3>Nationwide delivery</h3><p>Shipped across South Africa with our courier partners. Track every order end to end.</p></li><li class="wy-c" style="--i:2"><span class="wy-n">03</span><svg class="wy-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9S14.6 18.2 12 21M12 3C9.4 5.8 8.1 8.8 8.1 12s1.3 6.2 3.9 9"/></svg><h3>Local + international</h3><p>Stock sourced locally and internationally, and we will source what is not listed.</p></li><li class="wy-c" style="--i:3"><span class="wy-n">04</span><svg class="wy-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9v6M10 9v6M12.5 9v6M15 9v6M17.5 9v6"/></svg><h3>VIN fitment help</h3><p>Send your VIN or registration and we confirm fitment before you order.</p></li><li class="wy-c" style="--i:4"><span class="wy-n">05</span><svg class="wy-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></svg><h3>Enthusiast support</h3><p>Daily driver, weekend project or full build: real people on WhatsApp, Mon–Fri 09:00–18:30.</p></li></ol>
   </div>
 </section>
 

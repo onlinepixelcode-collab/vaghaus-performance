@@ -1,19 +1,57 @@
-<!--{"key":"studio","nav":"studio","sheet":"VH-07B","name":"THE STUDIO","three":true,"nofooter":true,"nolenis":true,"scripts":["studio.mjs"],"title":"The Studio — build it in 3D","desc":"The VagHaus Studio: change paint, carbon, wheels, calipers and stance on a 3D BMW M4 G82, add real catalogue parts, and get a priced build code to share or quote on WhatsApp."}-->
-<section class="studio" id="studio" data-bg="dark" aria-label="The Studio 3D visualiser">
-  <div class="st-stage">
-    <canvas id="st-canvas" aria-label="3D car — drag to orbit, scroll or pinch to zoom" data-cursor="drag"></canvas>
-    <div class="st-hots"></div>
-    <div class="st-load mono" role="status"><span>Loading the Studio</span><b>0%</b></div>
-    <div class="st-fallback" hidden><img src="assets/img/m4-hero34.webp" alt="BMW M4 G82 render" width="2400" height="1350"><p class="mono">3D needs WebGL 2. You can still pick parts and get a quote.</p></div>
-    <div class="st-head"><span class="eyebrow">VH-07B · The Studio</span><h1 class="h2">Build it. <span class="red">See it.</span></h1></div>
-    <div class="st-tools"><button class="btn btn-sm frost" data-st-ar>View in AR</button><button class="btn btn-sm frost" data-st-full>Fullscreen</button></div>
-    <p class="st-hint mono">Drag to orbit · scroll to zoom · tap a hotspot</p>
-    <div class="st-bar frost"><span class="mono">BUILD TOTAL</span><b data-st-total>R 0.00</b><span class="mono"><span data-st-n>0</span> parts</span><button class="btn btn-sm btn-red st-mob" data-st-panel>Build options</button></div>
+<!--{"key":"studio","nav":"studio","sheet":"VH-07B","name":"THE STUDIO","three":true,"nolenis":true,"css":["studio.css"],"scripts":["studio.mjs"],"title":"The Studio — build it in 3D","desc":"The VagHaus Studio: pick a Porsche 911 GT3, Porsche 911 Turbo S, BMW M4, BMW M2 or McLaren 750S on a turntable, change paint, gloss, satin or matte finish, wheels, calipers, tint and stance in 3D, add real catalogue parts, save the build to My Garage and print a branded build sheet."}-->
+<section class="vst" id="studio" aria-label="The Studio 3D configurator">
+  <div class="vst-stage">
+    <canvas id="vst-canvas" aria-label="3D car on a turntable. Drag to orbit, scroll or pinch to zoom." data-cursor="drag"></canvas>
+    <div class="vst-hots" aria-hidden="false"></div>
+
+    <div class="vst-load" role="status" aria-live="polite">
+      <div class="vst-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="fg" pathLength="100"/></svg><b>0%</b></div>
+      <span class="mono">Rolling <em data-vst-loadname>the car</em> onto the turntable</span>
+    </div>
+    <div class="vst-fallback" hidden><img data-vst-poster src="assets/img/gt3-hero34.webp" alt="" width="2400" height="1350"><p class="mono">3D needs WebGL 2 on this device. You can still choose paint and parts, save the build and print the build sheet.</p></div>
+
+    <div class="vst-head">
+      <span class="vst-eyebrow mono"><i aria-hidden="true"></i>VH-07B · The Studio</span>
+      <button class="vst-carchip" type="button" data-vst-goto="0" aria-label="Change car">
+        <span class="mono">Car</span><b data-vst-carname>Porsche 911 GT3</b><em class="mono" data-vst-carsub>992 · 4.0 flat-six</em><i class="mono">Change</i>
+      </button>
+      <div class="vst-paintchip" aria-live="polite"><i data-vst-paintdot></i><span><b data-vst-paintname>VagHaus Red</b><em class="mono" data-vst-paintsub>Solid · Gloss</em></span></div>
+    </div>
+
+    <div class="vst-tools" role="toolbar" aria-label="Studio tools">
+      <button class="vst-tb" type="button" data-vst="garage" title="Save build to My Garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 10 12 3.5l9.5 6.5V21h-3.2v-9H5.7v9H2.5z"/><path d="M5.7 15h12.6M5.7 18h12.6"/></svg><span>Save</span></button>
+      <button class="vst-tb" type="button" data-vst="pdf" title="Save the build sheet as PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6M9 9h2"/></svg><span>PDF</span></button>
+      <button class="vst-tb" type="button" data-vst="shot" title="Download a screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Photo</span></button>
+      <button class="vst-tb" type="button" data-vst="ar" title="View in AR (Android)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg><span>AR</span></button>
+      <button class="vst-tb vst-full" type="button" data-vst="full" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full</span></button>
+    </div>
+
+    <div class="vst-zoom" role="group" aria-label="Zoom">
+      <button type="button" data-zoom="in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <span class="vst-zlvl mono" aria-hidden="true" data-vst-zoom>100%</span>
+      <button type="button" data-zoom="out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" data-zoom="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5M4 4v4.5h4.5"/></svg></button>
+    </div>
+
+    <div class="vst-dock">
+      <button class="vst-spin" type="button" data-vst="spin" aria-pressed="true" title="Spin or stop the turntable"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="3.6"/><path d="M3 15v2.2c0 2 4 3.6 9 3.6s9-1.6 9-3.6V15"/><path d="M15.5 4.5 18 7l-2.5 2.5"/><path d="M18 7h-6a4 4 0 0 0-4 4"/></svg><span data-vst-spinlbl>Turntable on</span></button>
+      <div class="vst-views" role="group" aria-label="Camera views">
+        <button type="button" data-view="q34" aria-pressed="true">3/4</button><button type="button" data-view="front">Front</button><button type="button" data-view="side">Side</button><button type="button" data-view="rear">Rear</button><button type="button" data-view="top">Top</button>
+      </div>
+      <button class="vst-open btn btn-sm btn-red" type="button" data-vst-panel aria-controls="vst-panel" aria-expanded="false">Build options</button>
+    </div>
   </div>
-  <aside class="st-panel frost" id="st-panel" aria-label="Build options">
-    <div class="st-steps" role="tablist" aria-label="Studio steps"></div>
-    <div class="st-body"></div>
-    <div class="st-nav"><button class="btn btn-sm st-prev">Back</button><button class="btn btn-sm btn-red st-next">Next</button></div>
+
+  <aside class="vst-panel" id="vst-panel" aria-label="Build options">
+    <button class="vst-grab" type="button" data-vst-panel aria-label="Close build options"><i></i></button>
+    <div class="vst-tabs" role="tablist" aria-label="Studio steps"></div>
+    <div class="vst-body" tabindex="-1"></div>
+    <div class="vst-foot">
+      <div class="vst-tot"><span class="mono"><span data-vst-n>0</span> parts · total</span><b data-vst-total>R 0.00</b></div>
+      <button class="btn btn-sm vst-prev" type="button" aria-label="Previous step">Back</button>
+      <button class="btn btn-sm btn-red vst-next" type="button">Next</button>
+    </div>
   </aside>
 </section>
-<div class="modal frost st-cmp" id="st-cmp" role="dialog" aria-modal="true" aria-label="Compare two builds" aria-hidden="true"><div class="dr-h"><h3>Build A vs build B</h3><button class="x" data-close aria-label="Close">✕</button></div><div class="st-cmp-b" style="padding:22px"></div></div>
+
+<div class="vst-print" id="vst-print" aria-hidden="true"></div>

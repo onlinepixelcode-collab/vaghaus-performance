@@ -1,0 +1,96 @@
+# VagHaus — change requests (checklist)
+
+Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
+
+## Header, menus, mobile
+- ✅ Products and Brands mega menus (better name than "Shop")
+- ✅ Mobile mega menu / side menu improved, search in side menu
+- ✅ Mobile header: logo + Engine Start/Stop theme button + menu; garage and cart removed
+- ✅ Mobile bottom bar with Ask centred
+- ✅ Search bar works (header + mobile), small icon, readable results
+- ✅ Desktop header: My Garage = garage icon only, opens the account page
+- ✅ Bigger logo in header and footer
+- ✅ Search with categories: popular searches, Systems & parts, Plan a build; with a query: filter chips by system, systems & brands, "View all results"
+
+## Ask VagHaus chat
+- ✅ Chat named Ask VagHaus, WhatsApp inside the chat as icon only
+- ✅ Voice button, restart button, opening hours removed
+- ✅ Button is just the dial with a thin red ring; cleaner gauge; "Parts expert · live catalogue" removed
+
+## Loader and homepage
+- ✅ Loader is the detailed speedometer with the logo; drifting car removed
+- ✅ Loader: gear number no longer sits under the needle hub (gear and km/h share one readout)
+- ✅ Hero: Porsche 911 Turbo S in site red gloss (not chrome), splits on desktop and mobile, no labels on mobile
+- ✅ Hero: car shows from the first frame (no empty top space)
+- ✅ Mobile hero: headline fits the screen
+- ✅ Fitment bar: dark "garage console", numbered steps, one-tap popular cars with real fit counts; desktop and mobile
+- ✅ Shop by platform: car photos, slider on mobile
+- ✅ Shop by system: premium layout with your photos (ECU uses existing photo)
+- ⏸ Featured builds / Carbon Street — removed for now as asked
+- ✅ "Your cursor is the only light": 9 real hotspots on the Turbo S, parts list ticks off what you find, lights-on switch
+- ✅ "Plan it. See it. Build it.": sticky visual that changes per step (plan, paint, parts list with real prices)
+- ✅ "The heart, uncovered" (X-ray): scan line, numbered systems, linked legend, S58 stats
+- ✅ ECU & ethanol: red section with a dyno chart (stock vs S100, torque and power), figures from the listing
+- ✅ Best sellers, featured and new in (real products)
+- ✅ Brands we stock (wordmarks; real logo files can go in assets/img/brands)
+- ✅ Why choose us: sticky heading, cards slide in
+- ✅ Red background sections and scroll reveal / zoom sections (ECU band, Our Story red band, X-ray, Plan/See/Build, Why)
+- ✅ Rev-pedal "Stock vs Stage": 5 cars, Start button, hold-to-rev pedal, factory vs listed-gain needles, real parts with add-to-cart
+
+## Footer
+- ✅ Payment logos, continuous sliding company name (fills red on hover), live hours, Made by Pixel Code bar, newsletter removed
+- ✅ Track your order removed
+
+## Pages
+- ✅ Account: sign in and create account; My Garage lives on the account page
+- ✅ Products page: 4 per row desktop, 2 on mobile
+- ✅ Single product page: premium layout
+- ✅ Cart and checkout match the theme
+- ✅ Like and compare icons
+- ✅ Builds page: "pull the cover" removed
+- ✅ Our Story redone: aim, vision, why choose us, what we do; red band
+- 🔧 Contact page map: built; shows "Showroom address coming soon" until you send the address
+- ✅ Page banners: car drawings not squashed
+- ✅ Brand pages: professional photo headers (Golf R, RS3, M3, CLA AMG)
+- ✅ Inspiration page: "All inspirations" overview with filter chips
+
+## Studio
+- ✅ Footer shows, chat button no longer covers controls
+- ✅ All 5 car models, 47 colours in groups, gloss/satin/matte clearly different
+- ✅ Zoom buttons, background follows light/dark, notes, save to garage
+- ✅ No "save as build A/B"; branded 2-page PDF build sheet
+- ✅ Spinning turntable plinth, premium configurator layout
+
+## Round 3 (5 Dec)
+- ✅ Homepage scroll sections fixed: hero, X-ray and Plan/See/Build pin and animate again (a page-width fix had broken them)
+- ✅ Mobile hero: car fills the phone width and sits just above the headline
+- ✅ "The heart, uncovered": 3D M4 turns as you scroll, body fades to an X-ray shell, each system lights up with its number
+- ✅ "Plan it. See it. Build it.": new dark expanding-panel layout (goal + build code, try-a-paint Turbo S, live parts list); swipe cards on mobile
+- ✅ Why choose us: checked; title no longer overlapped on mobile
+- ✅ Header: search, garage and cart in red circles with white icons (desktop); "Products" renamed "Upgrades"; mega menu uses your Shop-by-system photos
+- ✅ Right-side section dots removed
+- ✅ Car drawings removed from the Shop, System, Chassis, ECU and Ethanol banners
+- ✅ Contact banner: bigger headline, intro line, tighter on mobile; email fits its card
+- ✅ Footer: workshop hours panel (today highlighted, real hours), "Made with ♥ by Pixel Code" pill, Instagram/TikTok band red, Ask button hides at the footer
+- ✅ Ask VagHaus: centred title, green round WhatsApp button, mic in a thin red ring
+- ✅ Product page: new premium layout (gallery + full-screen viewer, sticky buy box, fitment check, info sections, rails, mobile buy bar)
+- ✅ Build gallery: 25 builds with real photos of the kits fitted (manufacturer imagery, credited); customer builds section kept separate; 3D concepts moved lower
+- ✅ Plan a build: rebuilt with search, system/brand/fitment filters, goals, budget meter, build sheet, share/PDF/cart/Studio, quote form
+- ✅ Studio: new "Quote" step with customer details, sent to the team with the full build
+- ✅ Every form sends the team an email and the customer a confirmation, once email sending is switched on (see below)
+- ✅ "What are you driving?" finder checked on mobile; Best sellers tabs no longer run off the screen
+- ⏸ Email sending is built but switched off (demo). Switching it on sends one activation email to info@vaghausperformance.co.za first
+- ✅ No console errors and no sideways scroll on any page at 375 / 768 / 1440
+- ✅ Homepage banner: car sits higher on phones and bigger, to the right, on desktop, clear of the headline; blueprint labels, size readouts and stage tags removed from the banner
+- ✅ Stock vs Stage rebuilt: pick make / model / chassis / version (or your garage car), mark parts Fitted or Want, live power + torque dyno graph (stock / now / with wants), Dyno pull button, spring gauges driven by the curve, suggested next upgrade, "also fits" list, add wants to cart
+- ✅ Stock vs Stage fits one screen on desktop (1280×720 up to 1920×1080): car picker moved into the dash, graph left, gauges and controls right
+- ✅ More measuring lines: 250 rpm grid, 10 power/torque divisions, axis ticks, redline band, peak drop-lines, shaded gain area, hover crosshair with readout; finer gauge scales
+- ✅ Footer: red heart, "Pixel Code" shimmers in red; phone menu uses the shop-by-system images; mouse cursor X/Y readout removed
+- ℹ️ Stock vs Stage figures: factory peaks are published manufacturer specs for BMW, VW, Audi and Mercedes versions; only parts whose listing states a gain change the curve
+
+## Whole site
+- ✅ Heading gutters fixed site-wide (headings no longer touch the screen edge)
+- ✅ No console errors on any page
+- ✅ Responsive pass at 375 / 768 / 1440 (no sideways scroll on any page), light and dark
+- 🔧 Suggestions for extra pages and features (in chat)
+- Publishing: waiting for your go-ahead

@@ -1,5 +1,48 @@
 /* VH-02 · VH-03 · VH-04 · VH-05 — listing engine (shop all, platform, chassis, category) */
 const VH=window.VH; const {$,$$,P,CATS,LS}=VH;
+
+/* ---------- shared shop icons + product-card enhancer (also used by product.mjs / pages.mjs) ---------- */
+const sv=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+export const ICON={
+  heart:sv('<path class="hf" d="M12 20.3s-7.6-4.6-9.2-9.4C1.7 7.6 3.9 4.3 7.3 4.3c2 0 3.5 1.1 4.7 2.8 1.2-1.7 2.7-2.8 4.7-2.8 3.4 0 5.6 3.3 4.5 6.6-1.6 4.8-9.2 9.4-9.2 9.4Z"/>'),
+  cmp:sv('<path d="M7 4v12"/><path d="m4 13 3 3 3-3"/><path d="M17 20V8"/><path d="m14 11 3-3 3 3"/>'),
+  eye:sv('<path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/>'),
+  bag:sv('<path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>'),
+  chevL:sv('<path d="m15 5-7 7 7 7"/>'), chevR:sv('<path d="m9 5 7 7-7 7"/>'),
+  truck:sv('<path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'),
+  vin:sv('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 10h2M7 14h6M13 10h4"/><path d="m15.5 14 1.2 1.2 2.3-2.4"/>'),
+  search:sv('<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="M11 8.5v5M8.5 11h5"/>'),
+  car:sv('<path d="M3 15v-3l2.2-.8L8 7.5h8l3 3.7 2 .8v3"/><circle cx="7.5" cy="15.5" r="2"/><circle cx="16.5" cy="15.5" r="2"/><path d="M9.5 15.5h5"/>'),
+  trash:sv('<path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/>'),
+  lock:sv('<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>'),
+  tag:sv('<path d="M3 12V4h8l9.5 9.5-8 8L3 12Z"/><circle cx="7.5" cy="8.5" r="1.3"/>'),
+  check:sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  wa:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>'
+};
+/* Restyle VH.card output (markup lives in core.js): clearer icons, pressed state for compare, tooltips. */
+function enhanceCard(c){
+  if(c.dataset.enh) return; c.dataset.enh='1';
+  const W=VH.wish.list(), C=VH.compare.list(), h=c.dataset.h;
+  const q=c.querySelector('[data-quick]'), m=c.querySelector('.acts [data-cmp]'), w=c.querySelector('.acts [data-wish]');
+  if(q){q.innerHTML=ICON.eye;q.dataset.tip='Quick view'}
+  if(m){m.innerHTML=ICON.cmp;m.setAttribute('aria-pressed',C.includes(h));m.dataset.tip='Compare'}
+  if(w){w.innerHTML=ICON.heart;w.setAttribute('aria-pressed',W.includes(h));w.dataset.tip='Save'}
+}
+function syncStates(){
+  const W=VH.wish.list(), C=VH.compare.list();
+  $$('[data-cmp]').forEach(b=>{if(b.closest('.cmp-t'))return;b.setAttribute('aria-pressed',C.includes(b.dataset.cmp))});
+  $$('[data-wish]').forEach(b=>b.setAttribute('aria-pressed',W.includes(b.dataset.wish)));
+}
+export function enhanceCards(){
+  if(window.__vhEnh) return; window.__vhEnh=true;
+  const run=()=>$$('.pcard:not([data-enh])').forEach(enhanceCard);
+  run(); new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-cmp],[data-wish]');if(!b)return;
+    setTimeout(()=>{syncStates();b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')},0)});
+  addEventListener('storage',e=>{if(/vh-(wish|compare)/.test(e.key||''))syncStates()});
+}
+enhanceCards();
+
 const root=$('[data-listing]'); if(root) init(root);
 
 function init(root){
@@ -51,7 +94,7 @@ function init(root){
     root.classList.toggle('list-view',st.view==='list'); $$('[data-view]',root).forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===st.view));
     grid.innerHTML=L.length?L.slice(0,st.n).map(p=>VH.card(p)).join(''):empty();
     more.hidden=L.length<=st.n; more.textContent=`Load more · ${L.length-st.n} left`;
-    $$('.pcard',grid).forEach((c,i)=>{c.style.animationDelay=Math.min(i,12)*30+'ms'});
+    $$('.pcard',grid).forEach((c,i)=>{c.style.animationDelay=Math.min(i,12)*30+'ms';if(i<8)c.querySelectorAll('img').forEach(im=>im.loading='eager')});
     // chips
     const ch=[]; if(st.q)ch.push(['q',st.q,'“'+st.q+'”']); if(st.fit)ch.push(['fit',1,'Fits my car']); if(st.sale)ch.push(['sale',1,'On sale']);
     ['mk','c','ch','b','mat'].forEach(k=>st[k].forEach(v=>ch.push([k,v,k==='c'?VH.catName(v):v])));
