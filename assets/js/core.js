@@ -509,7 +509,7 @@ function cookies(){
 /* ---------- smooth scroll ---------- */
 function smooth(){
   if(RM||!window.Lenis||document.body.dataset.nolenis!=null) return;
-  const l=new Lenis({lerp:.11,smoothWheel:true}); VH.lenis=l;
+  const l=new Lenis({lerp:.11,smoothWheel:true,prevent:n=>n.matches?.('.drawer,.modal,.search,.ai-panel,.cart-modal,[role=dialog]')}); VH.lenis=l;
   if(window.gsap&&window.ScrollTrigger){l.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>l.raf(t*1000));gsap.ticker.lagSmoothing(0)}
   else (function r(t){l.raf(t);requestAnimationFrame(r)})(performance.now());
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.closest('.dotnav')||a.getAttribute('href').length<2)return;const t=$(a.getAttribute('href'));if(t){e.preventDefault();l.scrollTo(t,{offset:-90})}});
