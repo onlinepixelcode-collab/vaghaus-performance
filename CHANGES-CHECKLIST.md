@@ -86,6 +86,9 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - ✅ Stock vs Stage fits one screen on desktop (1280×720 up to 1920×1080): car picker moved into the dash, graph left, gauges and controls right
 - ✅ More measuring lines: 250 rpm grid, 10 power/torque divisions, axis ticks, redline band, peak drop-lines, shaded gain area, hover crosshair with readout; finer gauge scales
 - ✅ Footer: red heart, "Pixel Code" shimmers in red; phone menu uses the shop-by-system images; mouse cursor X/Y readout removed
+- ✅ Stock vs Stage moved to its own page, dyno.html ("Dyno" in the menu, "Virtual dyno" in the footer and phone menu), with a "How the dyno works" section
+- ✅ Shareable dyno links: car, version, fitted and wanted parts are saved in the address; "Copy share link" and "Send on WhatsApp" buttons
+- ✅ Homepage keeps a compact teaser: pick a car, see factory vs listed-gain curve, "Open the full dyno" carries the car and parts over
 - ℹ️ Stock vs Stage figures: factory peaks are published manufacturer specs for BMW, VW, Audi and Mercedes versions; only parts whose listing states a gain change the curve
 
 ## Whole site
@@ -94,3 +97,13 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - ✅ Responsive pass at 375 / 768 / 1440 (no sideways scroll on any page), light and dark
 - 🔧 Suggestions for extra pages and features (in chat)
 - Publishing: waiting for your go-ahead
+
+## Phone menu: all pages + scrolling
+- [x] Phone menu lists every page, grouped Shop / Build / Company & help (Home, All parts, ECU, Ethanol, Brands, Parts by chassis, Compare, Source it, Build Gallery, Plan a Build, Virtual Dyno, Studio, Inspiration, Story, Contact, FAQ, Account & garage, Cart, Shipping, Returns, Terms, Privacy).
+- [x] Menu (and cart, garage, search, chat panels) now scroll on phones: smooth scroll (Lenis) was blocking touch scrolling inside open panels; it now skips them.
+
+## Dyno round 2 + phone bar
+- [x] Homepage dyno card simplified: heading, one line, button, plus a live looping dyno graph that cycles through real cars (M4 G82, Golf GTI MK8, M340i, M2, A45, 135i/235i, A35) with their listed gains; the button opens the dyno with the car on screen.
+- [x] Dyno page "Full read-out": dyno sheet (peak kW/hp/PS, Nm/lb-ft, torque plateau, power band, average power, kW/L and hp/L), gain-by-rpm bar chart, part-by-part breakdown with rand per kW, rpm-by-rpm table, notes on crank vs wheels, altitude and same-day testing, and "Save graph as image".
+- [x] Compare tray fully hidden when empty (was peeking behind the phone bottom bar); when in use it sits above the bar and the Ask button.
+- [x] Phone bottom bar: thick white ring removed from the AI chat button.

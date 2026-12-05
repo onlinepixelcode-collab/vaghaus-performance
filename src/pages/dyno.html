@@ -1,0 +1,77 @@
+<!--{"key":"dyno","nav":"dyno","sheet":"VH-13","name":"VIRTUAL DYNO","scripts":["dyno.mjs"],"title":"Virtual Dyno: Stock vs Stage","desc":"Pick your BMW, VW, Audi or Mercedes, mark the parts you have and the ones you want, and watch the power and torque curves draw live. Factory figures and listed gains only."}-->
+<section class="sec rev rev-page" id="rev" aria-labelledby="rev-h">
+  <div class="wrap">
+    <div class="rev-head"><div><nav class="crumbs mono" aria-label="Breadcrumb"><a href="index.html">Home</a><span>Virtual dyno</span></nav><span class="eyebrow">VH-13 · Virtual dyno</span><h1 id="rev-h" class="h1" style="margin-top:14px">Stock vs <span class="red">stage.</span></h1></div>
+      <p class="lead">Enter your car. Mark what is already fitted and what you want next, then hold the pedal or run a dyno pull and watch the power and torque curves draw live.</p></div>
+    <div class="rev-dash" data-rev-dash>
+      <div class="rev-top">
+        <div class="rev-pick" data-rev-pick>
+          <label><span class="mono">Make</span><select data-k="make" aria-label="Make"></select></label>
+          <label><span class="mono">Model</span><select data-k="model" aria-label="Model"></select></label>
+          <label><span class="mono">Chassis</span><select data-k="ch" aria-label="Chassis"></select></label>
+          <label><span class="mono">Version</span><select data-k="var" aria-label="Version"></select></label>
+          <button type="button" class="rev-gar mono" data-rev-gar hidden>Use my garage car</button>
+        </div>
+        <button type="button" class="rev-snd mono" data-rev-snd aria-pressed="false">Sound off</button>
+      </div>
+      <div class="rev-main">
+        <div class="rev-dyno">
+          <div class="rev-id"><span class="mono rev-car" data-rev-name></span><span class="mono rev-fac" data-rev-fac></span></div>
+          <div class="rev-leg"><span class="lg-s"><i></i>Stock <b data-l="s"></b></span><span class="lg-b"><i></i>Now <b data-l="b"></b></span><span class="lg-a"><i></i>With wants <b data-l="a"></b></span></div>
+          <div class="rev-cvw"><canvas class="rev-cv" data-rev-cv role="img" aria-label="Power and torque against engine speed: stock, your car now, and with the parts you want"></canvas></div>
+          <p class="rev-read mono" data-rev-read></p>
+        </div>
+        <div class="rev-side">
+          <div class="rev-gauges">
+            <figure class="rev-g rev-g-sm" data-g="kw"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>kW</small><span class="mono" data-s></span></figcaption></figure>
+            <figure class="rev-g rev-g-lg" data-g="rpm"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>rpm</small><span class="mono rev-shift">SHIFT</span></figcaption></figure>
+            <figure class="rev-g rev-g-sm" data-g="nm"><svg viewBox="0 0 200 200" aria-hidden="true"></svg><figcaption><b class="tabnum" data-v>0</b><small>Nm</small><span class="mono" data-s></span></figcaption></figure>
+          </div>
+          <div class="rev-ctl">
+            <button type="button" class="rev-start" data-rev-start aria-pressed="false"><span class="mono">Engine</span><b>Start</b><span class="mono">Stop</span></button>
+            <button type="button" class="rev-pedal" data-rev-pedal aria-label="Hold to rev"><span class="rev-pad" aria-hidden="true"></span><span class="mono">Hold to rev</span></button>
+            <div class="rev-act"><button type="button" class="btn btn-red rev-pull" data-rev-pull>Dyno pull</button>
+              <div class="rev-delta" aria-live="polite"><span class="mono">Your wants add</span><b class="tabnum" data-rev-dkw>+0 kW</b><b class="tabnum" data-rev-dnm>+0 Nm</b></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="rev-parts">
+      <div><div class="rev-lh"><b>Upgrades with a listed gain</b><span class="mono">Fitted = already on the car · Want = your next step</span></div>
+        <div class="rev-list" data-rev-parts></div><div class="rev-also" data-rev-also></div></div>
+      <aside class="rev-sum"><span class="mono">Your build</span>
+        <div class="rs-row"><span>Stock</span><b data-s="s"></b></div><div class="rs-row"><span>Now</span><b data-s="b"></b></div><div class="rs-row rs-a"><span>With wants</span><b data-s="a"></b></div>
+        <div class="rs-tot"><span class="mono">Wanted parts</span><b class="tabnum" data-rev-total>R 0</b></div>
+        <div class="row"><button type="button" class="btn btn-red" data-rev-add disabled>Add wanted to cart</button><a class="btn btn-tq" href="plan.html">Plan this build</a></div>
+        <div class="rev-share"><button type="button" class="btn btn-sm btn-ghost" data-rev-share>Copy share link</button><a class="btn btn-sm btn-ghost" data-rev-wa href="#" target="_blank" rel="noopener">Send on WhatsApp</a></div>
+        <div class="rev-tip" data-rev-tip></div></aside>
+    </div>
+    <div class="dd" data-dd>
+      <div class="dd-head"><div><span class="eyebrow">Full read-out</span><h2 class="h2" style="margin-top:12px">Every number behind the curve.</h2><p class="lead" style="margin-top:10px">For the <b data-dd-car></b>. Change the car or parts above and every table here updates.</p></div><button type="button" class="btn btn-sm btn-ghost" data-dd-save>Save graph as image</button></div>
+      <div class="dd-grid">
+        <div class="dd-card"><div class="dd-ch"><b class="mono">Dyno sheet</b><span class="mono">Peaks, bands and output</span></div><div class="dd-tw"><table class="dd-t dd-spec" data-dd-spec></table></div></div>
+        <div class="dd-card"><div class="dd-ch"><b class="mono">Where the gain lands</b><span class="mono">With wants vs stock · rpm ×1000</span></div><div class="dd-bars" data-dd-bars></div><div class="dd-bx mono" data-dd-bx></div></div>
+      </div>
+      <div class="dd-card"><div class="dd-ch"><b class="mono">Part by part</b><span class="mono">Listed gain, price and rand per kW</span></div><div data-dd-parts></div></div>
+      <div class="dd-card"><div class="dd-ch"><b class="mono">Rpm by rpm</b><span class="mono">Every 500 rpm · biggest gain highlighted</span></div><div class="dd-tw"><table class="dd-t dd-rt" data-dd-rpm></table></div></div>
+      <ul class="dd-notes">
+        <li><b>Crank vs wheels</b><p>Factory figures are measured at the crankshaft. A chassis dyno measures at the wheels, so a real sheet reads lower because of drivetrain losses.</p></li>
+        <li><b>Air and altitude</b><p>Hot, thin air makes less power. On the Highveld a naturally aspirated engine loses more than a turbo engine does, so compare runs from the same day.</p></li>
+        <li><b>Same dyno, same day</b><p>Before-and-after numbers only mean something when they come from the same dyno with the same correction. That is how we measure your car.</p></li>
+      </ul>
+    </div>
+    <p class="rev-note mono">Factory figures are the manufacturers' published peak power and torque; regional specs can differ. Gains are the figures each product listing states (bhp converted to kW, 1 bhp = 0.746 kW; where a range is listed we use the top figure), added together when you pick more than one. The curve is shaped from those peak figures, not measured on a dyno, and the rev range is approximate. We confirm real gains on our dyno.</p>
+  </div>
+</section>
+
+<section class="sec dyno-how" aria-labelledby="dh-h">
+  <div class="wrap">
+    <h2 id="dh-h" class="h2">How the dyno works</h2>
+    <ol class="dh-grid">
+      <li><b>01 · Your car</b><p>Factory peak power and torque come from the manufacturer's published figures for each version.</p></li>
+      <li><b>02 · Listed gains</b><p>Only parts whose product listing states a gain change the curve. Fitted parts make "Now"; wanted parts make "With wants".</p></li>
+      <li><b>03 · The curve</b><p>The shape is built from those peaks: turbo spool, torque plateau, then power holding to redline. It is a guide, not a dyno sheet.</p></li>
+      <li><b>04 · The real number</b><p>Book a session and we measure your car on our dyno before and after. <a href="contact.html">Talk to us →</a></p></li>
+    </ol>
+  </div>
+</section>
