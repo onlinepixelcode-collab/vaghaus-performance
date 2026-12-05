@@ -82,8 +82,8 @@ function revdash(){
   // ---- DOM ----
   const pick=$('[data-rev-pick]',sec), S=k=>$(`[data-k="${k}"]`,pick), mkS=S('make'), mdS=S('model'), chS=S('ch'), vS=S('var'), varL=vS.closest('label'), garB=$('[data-rev-gar]',sec);
   const elParts=$('[data-rev-parts]',sec), elAlso=$('[data-rev-also]',sec), tipE=$('[data-rev-tip]',sec), readE=$('[data-rev-read]',sec);
-  const startB=$('[data-rev-start]',sec), pedal=$('[data-rev-pedal]',sec), pullB=$('[data-rev-pull]',sec), sndB=$('[data-rev-snd]',sec), addB=$('[data-rev-add]',sec);
-  const cv=$('[data-rev-cv]',sec), ctx=cv.getContext('2d');
+  const startB=$('[data-rev-start]',sec), pedal=$('[data-rev-pedal]',sec), pullB=$('[data-rev-pull]',sec), addB=$('[data-rev-add]',sec);
+  const cv=$('[data-rev-cv]',sec), ctx=cv.getContext('2d'), leds=$('.rev-leds i',sec), thr=$('.rev-thr i',sec), thrV=$('[data-thr]',sec);
   const G={}; $$('.rev-g',sec).forEach(f=>G[f.dataset.g]={f,svg:$('svg',f),v:$('[data-v]',f),s:$('[data-s]',f)});
   const A0=135,SW=270, pt=(a,r)=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)];
   const arc=(a1,a2,r)=>{const [x1,y1]=pt(a1,r),[x2,y2]=pt(a2,r);return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`};
@@ -91,18 +91,19 @@ function revdash(){
     let t=`<circle cx="100" cy="100" r="92" class="rg-bez"/><circle cx="100" cy="100" r="84" class="rg-face"/>`;
     if(red!=null) t+=`<path d="${arc(A0+SW*red,A0+SW,76)}" class="rg-red"/>`;
     const n=Math.round(max/step);
-    t+=`<path d="${arc(A0,A0+SW,69)}" class="rg-ring"/>`;
+    const gid='rgg'+g.f.dataset.g; t=`<defs><linearGradient id="${gid}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a0f0b"/><stop offset=".6" stop-color="#c41c13"/><stop offset="1" stop-color="#ff4a3d"/></linearGradient></defs>`+t;
+    t+=`<path d="${arc(A0,A0+SW,69)}" class="rg-ring"/><path d="${arc(A0,A0+SW,88)}" class="rg-trk"/><path d="${arc(A0,A0+SW,88)}" class="rg-fill" pathLength="1" stroke="url(#${gid})" style="stroke-dasharray:1 1;stroke-dashoffset:1"/>`;
     for(let i=0;i<=n*4;i++){const f=i/(n*4), a=A0+SW*f, big=i%4===0, mid=!big&&i%2===0, hot=red!=null&&f>=red-1e-6, [x1,y1]=pt(a,big?77:mid?79:81), [x2,y2]=pt(a,70);t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="${big?'rg-tk':mid?'rg-tk2':'rg-tk3'}${hot?' hot':''}"/>`;
       if(big){const [lx,ly]=pt(a,58);t+=`<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" class="rg-n${hot?' hot':''}" text-anchor="middle">${lab(i/4*step)}</text>`}}
     if(label)t+=`<text x="100" y="66" class="rg-u" text-anchor="middle">${label}</text>`;
-    t+=`<g class="rg-mark" opacity="0"><path d="" class="rg-stk"/></g><g class="rg-ndl rg-ghost"><path d="M100 104 L97.5 100 L100 26 L102.5 100 Z"/></g><g class="rg-ndl rg-main"><path d="M100 106 L97 100 L100 22 L103 100 Z"/></g><circle cx="100" cy="100" r="9" class="rg-hub"/><circle cx="100" cy="100" r="3.2" class="rg-hub2"/>`;
+    t+=`<g class="rg-mark" opacity="0"><path d="" class="rg-stk"/></g><g class="rg-ndl rg-ghost"><path d="M100 18 L96.6 9.5 L103.4 9.5 Z"/></g><g class="rg-ndl rg-main"><path d="M100 112 L98.6 100 L99.3 24 L100.7 24 L101.4 100 Z"/><circle cx="100" cy="25" r="2.2" class="rg-tip"/></g><circle cx="100" cy="100" r="7.5" class="rg-hub"/><circle cx="100" cy="100" r="2.6" class="rg-hub2"/>`;
     g.svg.innerHTML=t; g.max=max; g.mark=$('.rg-mark',g.svg);
-    g.nm={el:$('.rg-main',g.svg),x:g.nm?g.nm.x:0,v:0}; g.ng={el:$('.rg-ghost',g.svg),x:g.ng?g.ng.x:0,v:0};
+    g.nm={el:$('.rg-main',g.svg),fill:$('.rg-fill',g.svg),x:g.nm?g.nm.x:0,v:0}; g.ng={el:$('.rg-ghost',g.svg),x:g.ng?g.ng.x:0,v:0};
   }
   const markAt=(g,val)=>{const a=A0+SW*clamp(val/g.max), [x1,y1]=pt(a,86), [x2,y2]=pt(a,66); g.mark.firstElementChild.setAttribute('d',`M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)}`); g.mark.setAttribute('opacity','1')};
   // spring-damped needle: fast, slightly underdamped, like a real gauge
   function spring(n,t,dt){ if(RM){n.x=t;n.v=0} else { const k=900,c=2*Math.sqrt(k)*.7, h=dt/3; for(let s=0;s<3;s++){ n.v+=(k*(t-n.x)-c*n.v)*h; n.x+=n.v*h; } }
-    n.el.style.transform=`rotate(${A0+SW*Math.min(1.02,Math.max(-.01,n.x))-270}deg)`; return Math.abs(t-n.x)>.0015||Math.abs(n.v)>.01; }
+    n.el.style.transform=`rotate(${A0+SW*Math.min(1.02,Math.max(-.01,n.x))-270}deg)`; if(n.fill) n.fill.style.strokeDashoffset=1-clamp(n.x); return Math.abs(t-n.x)>.0015||Math.abs(n.v)>.01; }
 
   // ---- state ----
   let make,model,chas,vi,V,parts=[],st={},cS,cB,cA,MAXR=8000,kG=500,nG=800,RATE=2600;
@@ -276,6 +277,8 @@ function revdash(){
     G.rpm.v.textContent=fmt(Math.round(rpm/10)*10); G.kw.v.textContent=fmt(va[0]*L); G.nm.v.textContent=fmt(va[1]*L);
     G.kw.s.textContent='Now '+fmt(vb[0]*L); G.nm.s.textContent='Now '+fmt(vb[1]*L);
     G.rpm.f.classList.toggle('shift',on&&rpm>V.rl-350);
+    if(leds.length){ const lo=V.rl*.62, n=on?clamp((rpm-lo)/(V.rl-350-lo))*leds.length:0; leds.forEach((l,i)=>l.classList.toggle('on',i<Math.round(n))); }
+    if(thr){ thr.style.transform=`scaleY(${(on?load:0).toFixed(3)})`; thrV.textContent=Math.round((on?load:0)*100)+'%'; }
     readE.innerHTML=on&&rpm>=1000?`<b>${fmt(rpm)} rpm</b> · now ${fmt(vb[0])} kW / ${fmt(vb[1])} Nm · <em>with wants ${fmt(va[0])} kW / ${fmt(va[1])} Nm</em>`
       :`Peak with wants <em>${fmt(cA.pk[0])} kW at ${fmt(cA.pk[1])} rpm</em> · ${fmt(cA.pn[0])} Nm · Start the engine, then hold the pedal or run a dyno pull`;
     return m;
@@ -292,7 +295,7 @@ function revdash(){
       if(load>0||Math.abs(rpm-idle)>4) busy=true; }
     if(cut>0) cut-=dt;
     if(load>.5&&rpm>trace) trace=Math.min(V.rl,rpm);
-    if(needles(dt)) busy=true; draw(); sound();
+    if(needles(dt)) busy=true; draw();
     if(busy) raf=requestAnimationFrame(tick);
   }
   function start(v){ on=v; startB.setAttribute('aria-pressed',on); sec.classList.toggle('on',on);
@@ -305,13 +308,6 @@ function revdash(){
   pedal.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')press(false)});
   pedal.addEventListener('contextmenu',e=>e.preventDefault());
   pullB.addEventListener('click',()=>{ if(!on) start(true); held=false; pedal.classList.remove('down'); rpm=Math.max(rpm,1000); trace=1000; pull=1; pullB.classList.add('run'); loop(); VH.track&&VH.track('rev_pull',{car:V.n}) });
-  // sound (only after a tap, off by default)
-  let ac=null,osc=null,osc2=null,gn=null,snd=false;
-  function sound(){ if(!snd||!ac) return; const f=28+rpm/60; osc.frequency.setTargetAtTime(f,ac.currentTime,.02); osc2.frequency.setTargetAtTime(f*1.5,ac.currentTime,.02); gn.gain.setTargetAtTime(on?(cut>0?.01:.035+.08*load):0,ac.currentTime,.03) }
-  sndB.addEventListener('click',()=>{snd=!snd;sndB.setAttribute('aria-pressed',snd);sndB.textContent=snd?'Sound on':'Sound off';
-    if(snd&&!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();gn=ac.createGain();gn.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;osc=ac.createOscillator();osc.type='sawtooth';osc2=ac.createOscillator();osc2.type='square';const g2=ac.createGain();g2.gain.value=.35;osc.connect(lp);osc2.connect(g2).connect(lp);lp.connect(gn).connect(ac.destination);osc.start();osc2.start()}catch(e){snd=false}}
-    if(gn&&!snd)gn.gain.setTargetAtTime(0,ac.currentTime,.05); sound()});
-
   // keep the floating chat button off the dash while it fills the screen
   const dashEl=$('[data-rev-dash]',sec); new IntersectionObserver(es=>document.body.classList.toggle('rev-in',es[0].intersectionRatio>.6),{threshold:[0,.6,1]}).observe(dashEl);
   // shareable link: car, version and parts live in the address bar
