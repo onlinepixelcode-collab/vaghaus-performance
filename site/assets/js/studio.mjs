@@ -544,17 +544,17 @@ function closePin(){ pinOpen=null; pinEls.forEach(el=>el.classList.remove('on'))
 function syncPinChecks(){ $$('.vst-pop [data-part]',S).forEach(i=>i.checked=st.parts.includes(i.dataset.part)); }
 function modeBtns(){ const b=$('[data-mode="bonnet"]',S), x=$('[data-mode="xray"]',S); if(b){ b.hidden=!(ctl&&ctl.parts.hood); b.setAttribute('aria-pressed',bonnetOn); $('span',b).textContent=bonnetOn?'Close bonnet':'Open bonnet'; }
   if(x){ x.setAttribute('aria-pressed',xrayOn); $('span',x).textContent=xrayOn?'Show paint':'Under the skin'; } S.classList.toggle('xray',xrayOn); }
-function modesReset(){ bonnetOn=false; xrayOn=false; hinge=null; hingeK=0; modeBtns(); }
+function modesReset(){ bonnetOn=false; xrayOn=false; hinge=null; hingeK=0; FLOW=null; if(S) flowKey(false); modeBtns(); }
 function setBonnet(on){
   const h=ctl&&ctl.parts.hood; if(!h) return; bonnetOn=!!on;
   if(!hinge){ // pivot at the hood's rear edge, in car space
     ctl.root.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(ctl.root.matrixWorld).invert(), bb=new THREE.Box3();
     h.traverse(m=>{ if(m.isMesh){ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld))); } });
-    const fr=carOf(st.car).front||1, pt=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y,fr>0?bb.min.z:bb.max.z);
+    const zl=ctl.size.z>=ctl.size.x, cc0=ctl.box.getCenter(new THREE.Vector3()), hc0=bb.getCenter(new THREE.Vector3()), fr=Math.sign(zl?hc0.z-cc0.z:hc0.x-cc0.x)||1, pt=zl?new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y,fr>0?bb.min.z:bb.max.z):new THREE.Vector3(fr>0?bb.min.x:bb.max.x,bb.max.y,(bb.min.z+bb.max.z)/2);
     const piv=new THREE.Object3D(); h.parent.add(piv); h.parent.updateMatrixWorld(true); piv.position.copy(h.parent.worldToLocal(ctl.root.localToWorld(pt.clone())));
     // rotation axis = car's lateral axis expressed in the parent's frame
-    const ax=new THREE.Vector3(1,0,0).transformDirection(ctl.root.matrixWorld); const pq=new THREE.Quaternion(); h.parent.getWorldQuaternion(pq); ax.applyQuaternion(pq.invert()).normalize();
-    piv.updateMatrixWorld(true); piv.attach(h); hinge={piv,ax,sign:-fr}; }
+    const ax=(zl?new THREE.Vector3(1,0,0):new THREE.Vector3(0,0,1)).transformDirection(ctl.root.matrixWorld); const pq=new THREE.Quaternion(); h.parent.getWorldQuaternion(pq); ax.applyQuaternion(pq.invert()).normalize();
+    piv.updateMatrixWorld(true); piv.attach(h); hinge={piv,ax,sign:zl?-fr:fr}; }
   if(bonnetOn){ setSpin(false); if(!S.classList.contains('touched')) view('q34'); }
   modeBtns(); VH.track('studio_bonnet',{on:bonnetOn});
 }
@@ -571,12 +571,107 @@ function setXray(on){
   if(xrayOn&&!ctl._edges){ let big=0; ctl.root.traverse(o=>{ if(o.isMesh&&o.geometry.index&&o.geometry.index.count>900000) big=1; }); if(!big) ctl._edges=M.addEdges(ctl,{color:0xff6a5f,angle:32}); }
   if(ctl._edges){ ctl._edges.setDraw(1); ctl._edges.mat.opacity=xrayOn?(isDark()?.32:.42):0; ctl._edges.lines.forEach(l=>l.visible=xrayOn); }
   if(xrayOn){ setSpin(false); }
+  flowKey(xrayOn);
   modeBtns(); VH.track('studio_xray',{on:xrayOn});
 }
 function tickModes(dt){
   if(!hinge) return; const goal=bonnetOn?1:0; if(Math.abs(goal-hingeK)<.001) return;
   hingeK+=(goal-hingeK)*Math.min(1,dt*(VH.RM?60:5)); if(Math.abs(goal-hingeK)<.002) hingeK=goal;
   const k=hingeK<.5?2*hingeK*hingeK:1-Math.pow(-2*hingeK+2,2)/2; hinge.piv.quaternion.setFromAxisAngle(hinge.ax,hinge.sign*.95*k);
+}
+
+/* M2 (one-piece model): carve an opening bonnet out of the paint shell and drop the S58 engine bay (shared with the M4) underneath */
+const S58_PARTS=['enginebay','engine','enginecover','v8_block','v8_intake','intake','intercooler','radiator','strutbrace_F'];
+async function carveHood(c){
+  if(c.parts.hood) return;
+  c.root.updateMatrixWorld(true);
+  const inv=new THREE.Matrix4().copy(c.root.matrixWorld).invert(), b=c.box, z=c.size.z>=c.size.x, fr=carOf(st.car).front||1;
+  const ctr=b.getCenter(new THREE.Vector3()), L=z?c.size.z:c.size.x, W=z?c.size.x:c.size.z, H=c.size.y;
+  const HZ=carOf(st.car).hood||{lon:[.2,.47],lat:.37,y:.58,ny:.45};
+  const shells=[]; c.root.traverse(o=>{ if(o.isMesh&&o.material===c.M.paint&&o.geometry.index) shells.push(o); });
+  const hood=new THREE.Group(); hood.name='hood_carved'; let tris=0;
+  const a=new THREE.Vector3(), bb=new THREE.Vector3(), cc=new THREE.Vector3(), n=new THREE.Vector3(), e1=new THREE.Vector3(), e2=new THREE.Vector3();
+  shells.forEach(o=>{
+    const g=o.geometry, P=g.attributes.position, I=g.index.array, mt=new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld);
+    const keep=[], cut=[];
+    for(let i=0;i<I.length;i+=3){
+      a.fromBufferAttribute(P,I[i]).applyMatrix4(mt); bb.fromBufferAttribute(P,I[i+1]).applyMatrix4(mt); cc.fromBufferAttribute(P,I[i+2]).applyMatrix4(mt);
+      const mx=(a.x+bb.x+cc.x)/3, my=(a.y+bb.y+cc.y)/3, mz=(a.z+bb.z+cc.z)/3;
+      const lon=((z?mz-ctr.z:mx-ctr.x)/L)*fr, lat=(z?mx-ctr.x:mz-ctr.z)/W, y=(my-b.min.y)/H;
+      e1.subVectors(bb,a); e2.subVectors(cc,a); n.crossVectors(e1,e2).normalize();
+      const inHood=lon>HZ.lon[0]&&lon<HZ.lon[1]&&Math.abs(lat)<HZ.lat&&y>HZ.y&&Math.abs(n.y)>HZ.ny;
+      (inHood?cut:keep).push(I[i],I[i+1],I[i+2]);
+    }
+    if(!cut.length) return; tris+=cut.length/3;
+    const mk=idx=>{ const ng=new THREE.BufferGeometry(); for(const k in g.attributes) ng.setAttribute(k,g.attributes[k]); ng.setIndex(idx); return ng; };
+    const compact=idx=>{ const map=new Map(), ni=new Uint32Array(idx.length); idx.forEach((v,i)=>{ if(!map.has(v)) map.set(v,map.size); ni[i]=map.get(v); });
+      const ng=new THREE.BufferGeometry(); for(const k in g.attributes){ const at=g.attributes[k], sz=at.itemSize, arr=new at.array.constructor(map.size*sz);
+        map.forEach((nv,ov)=>{ for(let q=0;q<sz;q++) arr[nv*sz+q]=at.getComponent(ov,q); }); ng.setAttribute(k,new THREE.BufferAttribute(arr,sz,at.normalized)); }
+      ng.setIndex(new THREE.BufferAttribute(ni,1)); ng.computeBoundingBox(); ng.computeBoundingSphere(); return ng; };
+    o.geometry=mk(keep);
+    const top=new THREE.Mesh(compact(cut),c.M.paint), under=new THREE.Mesh(top.geometry,new THREE.MeshStandardMaterial({color:0x1a1b1e,roughness:.8,metalness:.1,side:THREE.BackSide}));
+    [top,under].forEach(m=>{ m.position.copy(o.position); m.quaternion.copy(o.quaternion); m.scale.copy(o.scale); m.name=o.name+'_hood'; });
+    o.parent.add(hood); hood.add(top,under);
+  });
+  if(!tris) return;
+  c.parts.hood=hood;
+  // S58 engine bay from the M4 model (same engine), fitted under the carved bonnet
+  try{
+    const m4=await M.loadCar('g82'); m4.root.updateMatrixWorld(true);
+    const inv4=new THREE.Matrix4().copy(m4.root.matrixWorld).invert(), hb4=new THREE.Box3(), hb2=new THREE.Box3(), eb=new THREE.Group(); eb.name='s58_bay';
+    const boxOf=(obj,iv,out)=>obj.traverse(m=>{ if(m.isMesh){ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); out.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(iv,m.matrixWorld))); } });
+    boxOf(m4.parts.hood,inv4,hb4); c.root.updateMatrixWorld(true); boxOf(hood,inv,hb2);
+    const s=W/(Math.min(m4.size.x,m4.size.z));
+    S58_PARTS.forEach(k=>{ const p=m4.parts[k]; if(!p) return; const cl=p.clone(true); cl.matrix.copy(new THREE.Matrix4().multiplyMatrices(inv4,p.matrixWorld)); cl.matrix.decompose(cl.position,cl.quaternion,cl.scale); cl.name='M4_2024_'+k; eb.add(cl); c.parts[k]=cl; });
+    const frame=(car,hb)=>{ const zl=car.size.z>=car.size.x, cc=car.box.getCenter(new THREE.Vector3()), hc=hb.getCenter(new THREE.Vector3());
+      const f=zl?new THREE.Vector3(0,0,Math.sign(hc.z-cc.z)||1):new THREE.Vector3(Math.sign(hc.x-cc.x)||1,0,0), hl=zl?hb.max.z-hb.min.z:hb.max.x-hb.min.x;
+      return {f,anchor:new THREE.Vector3(hc.x,hb.max.y,hc.z).addScaledVector(f,-hl/2)}; };
+    const F4=frame(m4,hb4), F2=frame(c,hb2), inner=new THREE.Group();
+    eb.children.slice().forEach(ch=>inner.add(ch)); inner.position.copy(F4.anchor).negate(); eb.add(inner);
+    eb.rotation.y=Math.atan2(F2.f.x,F2.f.z)-Math.atan2(F4.f.x,F4.f.z); eb.scale.setScalar(s); eb.position.copy(F2.anchor).y-=.01;
+    c.root.add(eb);
+  }catch(err){ /* bonnet still opens without the bay */ }
+}
+
+/* Under the skin: animated air path — cold air in through the grille/intakes, boost through the charge cooler into the engine, hot exhaust out the back */
+const FLOW_DEF=[
+  {k:'cold', col:0x58c4ff, n:70, sp:.34, size:.05, pts:[[.3,.32,.46],[.28,.5,.42],[.2,.62,.36],[.08,.62,.31]]},
+  {k:'cold', col:0x58c4ff, n:70, sp:.34, size:.05, pts:[[-.3,.32,.46],[-.28,.5,.42],[-.2,.62,.36],[-.08,.62,.31]]},
+  {k:'boost',col:0xe8f6ff, n:60, sp:.5,  size:.045,pts:[[.08,.6,.31],[.12,.42,.4],[0,.32,.44],[-.12,.42,.4],[-.04,.66,.3],[0,.7,.22]]},
+  {k:'hot',  col:0xff5a1f, n:90, sp:.42, size:.055,pts:[[.1,.55,.24],[.14,.25,.2],[.12,.1,.05],[.14,.1,-.25],[.22,.13,-.44],[.24,.16,-.56]]},
+  {k:'hot',  col:0xff5a1f, n:90, sp:.42, size:.055,pts:[[-.1,.55,.24],[-.14,.25,.2],[-.12,.1,.05],[-.14,.1,-.25],[-.22,.13,-.44],[-.24,.16,-.56]]}
+];
+let FLOW=null, flowT=0;
+function dotTex(){ const c=document.createElement('canvas'); c.width=c.height=64; const x=c.getContext('2d'), g=x.createRadialGradient(32,32,0,32,32,32);
+  g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(.35,'rgba(255,255,255,.55)'); g.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g; x.fillRect(0,0,64,64);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t; }
+function buildFlow(){
+  if(!ctl) return; const tex=dotTex(), L=Math.max(ctl.size.x,ctl.size.z), grp=new THREE.Group(); grp.name='vh_flow';
+  const lines=FLOW_DEF.map(d=>{
+    const curve=new THREE.CatmullRomCurve3(d.pts.map(localPoint),false,'centripetal'), n=d.n, pos=new Float32Array(n*3), off=new Float32Array(n);
+    for(let i=0;i<n;i++) off[i]=i/n+Math.random()*.012;
+    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    const m=new THREE.PointsMaterial({color:d.col,map:tex,size:d.size*L/1.6,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false});
+    const p=new THREE.Points(g,m); p.renderOrder=5; p.frustumCulled=false; grp.add(p);
+    const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,80,L*.006,8,false),new THREE.MeshBasicMaterial({color:d.col,transparent:true,opacity:0,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,toneMapped:false}));
+    tube.renderOrder=4; grp.add(tube);
+    return {d,curve,pos,off,g,m,tube};
+  });
+  ctl.root.add(grp); FLOW={grp,lines,k:0};
+}
+function flowKey(on){ let el=$('.vst-flowkey',S);
+  if(!el){ el=document.createElement('div'); el.className='vst-flowkey'; el.setAttribute('aria-hidden','true');
+    el.innerHTML='<span><i style="--c:#58c4ff"></i>Cold air in</span><span><i style="--c:#e8f6ff"></i>Boost to engine</span><span><i style="--c:#ff5a1f"></i>Exhaust out</span><span><i style="--c:#ff3b2f"></i>Upgrade zones</span>';
+    $('.vst-stage',S).appendChild(el); }
+  el.classList.toggle('on',!!on); }
+function tickFlow(dt){
+  if(!FLOW&&!xrayOn) return; if(xrayOn&&!FLOW) buildFlow(); if(!FLOW) return;
+  const goal=xrayOn?1:0; FLOW.k+=(goal-FLOW.k)*Math.min(1,dt*4); if(!xrayOn&&FLOW.k<.01){ FLOW.k=0; FLOW.grp.visible=false; return; } FLOW.grp.visible=true;
+  flowT+=dt; const v=new THREE.Vector3(), slow=VH.RM?.25:1;
+  FLOW.lines.forEach(l=>{ const n=l.d.n;
+    for(let i=0;i<n;i++){ const t=(l.off[i]+flowT*l.d.sp*slow)%1; l.curve.getPointAt(t,v); l.pos[i*3]=v.x; l.pos[i*3+1]=v.y; l.pos[i*3+2]=v.z; }
+    l.g.attributes.position.needsUpdate=true; l.m.opacity=.95*FLOW.k; l.tube.material.opacity=.35*FLOW.k; });
+  if(XM&&XM.hot){ XM.hot.emissiveIntensity=.55+.45*(.5+.5*Math.sin(flowT*3.2)); }
 }
 
 let hotEls=[], HOTS=[];
@@ -597,6 +692,7 @@ async function swapCar(){
   const kids=ctl.root.children.length===1&&ctl.root.children[0].children.length>1?ctl.root.children[0].children:ctl.root.children;
   if(caps().drop) kids.forEach(o=>{ if(!/wheel|tire|tyre|caliper|brake|corner|disc|hub/i.test(o.name||'')){o.userData.y0=o.position.y;bodyParts.push(o)} });
   const sp=viewPos('q34'); cam.position.copy(sp.p); controls.target.copy(sp.t); $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='q34'));
+  if(st.car==='g87'){ await carveHood(ctl); if(tok!==loadTok) return; }
   modesReset(); buildPins();
   ld.hidden=true; S.classList.add('ready'); apply(); VH.track('studio_car',{car:st.car});
 }
@@ -620,7 +716,7 @@ async function boot3d(){
   const v=new THREE.Vector3(); let last=performance.now(), fr=0;
   R.setAnimationLoop(now=>{ const dt=Math.min(.05,(now-last)/1000); last=now;
     if(spinning&&!spinTo) plinth.spin.rotation.y+=dt*(SPEEDS.find(s=>s[0]===st.speed)||SPEEDS[1])[2];
-    anim&&anim(now); tickModes(dt); controls.update(); R.render(scene,cam); zoomLabel();
+    anim&&anim(now); tickModes(dt); tickFlow(dt); controls.update(); R.render(scene,cam); zoomLabel();
     if(!ctl||(++fr&1)) return; const r=canvas.getBoundingClientRect();
     placePins(r,v); });
   VH.track('studio_ready');

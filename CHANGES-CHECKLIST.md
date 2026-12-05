@@ -127,3 +127,7 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - [x] Gloss / satin / matte paint values matched to Argentum; turntable top toned down under the new light
 - [x] car3d.mjs import versioned (?v=hdr1) so browsers don't keep an old copy; bump it when car3d.mjs changes
 - [x] Phones: when a part sheet opens, the car and pins slide up above it (dock hides, sheet more compact) so the car stays in view
+- [x] M2 bonnet opens: the bonnet is cut out of the one-piece M2 body in code (top-facing paint in the bonnet area), with a dark underside
+- [x] M2 engine bay: the S58 engine parts from the M4 model (same engine) are fitted under the M2 bonnet, so engine pins sit on real parts
+- [x] Bonnet hinge works for models facing any direction (front found from the bonnet's position)
+- [x] Under the skin: animated airflow — blue cold air in through the front intakes, white boost through the charge cooler to the engine, orange exhaust under the car and out the tailpipes; upgrade areas pulse; legend on the stage (M4 and M2)
