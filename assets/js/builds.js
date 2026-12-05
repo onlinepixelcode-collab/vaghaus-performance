@@ -1,4 +1,4 @@
-/* VagHaus concept builds — rendered in the VagHaus Studio on a generic BMW M4 G82 model.
+/* VagHaus Studio concept builds (shown lower on the gallery page) — rendered in the VagHaus Studio on a generic BMW M4 G82 model.
    These are CONCEPTS (clearly labelled), not customer cars. Every part is a real catalogue listing, resolved by exact title.
    Customer builds from @vaghaus_sa are added by the client (see VH_CUSTOMER_BUILDS). */
 window.VH_BUILDS=[
@@ -15,6 +15,118 @@ window.VH_BUILDS=[
   note:'Loud colour, swan-neck-style carbon wing and CSL details. Built to stop people at the meet.',
   parts:['Carbon Spoiler With External Brackets Uprights + LED BMW M4 G82 / G82 Facelift / M440i / 4 M-Pack G22 / G22 Facelift','G80/G82 CSL Front Lip','G80/G82 Red CSL Grille','G8X Carbon Seat Covers','Functional M1/M2 Buttons']}
 ];
-/* Client-supplied customer builds go here (photos/videos with owner permission). Left empty — no invented builds. */
+/* Client-supplied customer builds go here (photos with owner permission). Left empty — no invented builds.
+   Shape: {id:"slug",make:"Audi",model:"RS3",chassis:"8Y",name:"Owner build name",kit:"short kit line",note:"",photos:["https://…jpg"],parts:["product-handle",…]} */
 window.VH_CUSTOMER_BUILDS=[];
 window.VH_resolveBuild=function(b){const P=window.VH_PRODUCTS||[];const parts=b.parts.map(t=>P.find(p=>p.t===t)).filter(Boolean);return Object.assign({},b,{items:parts,total:parts.reduce((a,p)=>a+p.p,0)})};
+/* Fitted on real cars — every photo below is product imagery from a live VagHaus Performance listing that shows the part
+   fitted on a real car (manufacturer / brand photography). These are NOT VagHaus customer cars.
+   photos: [product handle, image index] — resolved from window.VH_PRODUCTS so URLs always match the live catalogue.
+   parts:  product handles of the exact parts shown on that car. */
+window.VH_FITTED=[
+ {id:'rs3-8y5-sooqoo-aero',make:'Audi',model:'RS3 Sportback',chassis:'8Y.5',kit:'SOOQOO USA full aero kit',style:'Full aero',
+  note:'The full SOOQOO USA programme for the facelifted RS3 hatch: front lip, canards, side skirts, rear diffuser, roof and lip spoilers, vent trims and mirror caps.',
+  photos:[['sooqoo-usa-v1-style-front-lip-for-audi-rs3-8y-5-facelift-2025',3],['sooqoo-usa-side-skirts-for-audi-rs3-8y-5-facelift-2025',2],['sooqoo-usa-rear-roof-spoiler-for-audi-rs3-8y-8y-5-hatchback-2021',2],['sooqoo-usa-rear-diffuser-for-audi-rs3-8y-5-facelift-2025',3],['sooqoo-usa-lane-keep-assist-mirror-caps-for-audi-rs3-8y-8y-5-2021',0],['sooqoo-usa-front-canards-for-audi-rs3-8y-5-facelift-2025',1]],
+  parts:['sooqoo-usa-v1-style-front-lip-for-audi-rs3-8y-5-facelift-2025','sooqoo-usa-front-canards-for-audi-rs3-8y-5-facelift-2025','sooqoo-usa-side-skirts-for-audi-rs3-8y-5-facelift-2025','sooqoo-usa-rear-diffuser-for-audi-rs3-8y-5-facelift-2025','sooqoo-usa-rear-roof-spoiler-for-audi-rs3-8y-8y-5-hatchback-2021','sooqoo-usa-rear-lip-spoiler-for-audi-rs3-8y-8y-5-hatchback-2021','sooqoo-usa-rear-side-air-duct-vent-trims-for-audi-rs3-8y-5-facelift-2025','sooqoo-usa-lane-keep-assist-mirror-caps-for-audi-rs3-8y-8y-5-2021']},
+ {id:'a45-w177-armorextend',make:'Mercedes-Benz',model:'A45 / A35',chassis:'W177',kit:'ArmorExtend + TAKD carbon kit',style:'Carbon',
+  note:'Carbon roof spoiler, rear diffuser and vented carbon bonnet from ArmorExtend, with TAKD carbon side skirts.',
+  photos:[['armorextend-ae-rear-roof-spoiler-for-mercedes-benz-w177-a-class-a220-a250-a35-a45-a45-s',0],['armorextend-ae-rear-diffuser-for-mercedes-benz-w177-a220-a35-a45-carbon-fiber',0],['armorextend-ae-carbon-fiber-hood-for-mercedes-benz-cla45-cla35-a45-a35-w177-c118-x118',0],['takd-carbon-side-skirts-for-mercedes-benz-w177-a-class-a220-a35-a45',1],['armorextend-ae-rear-roof-spoiler-for-mercedes-benz-w177-a-class-a220-a250-a35-a45-a45-s',1],['takd-carbon-side-skirts-for-mercedes-benz-w177-a-class-a220-a35-a45',4]],
+  parts:['armorextend-ae-rear-roof-spoiler-for-mercedes-benz-w177-a-class-a220-a250-a35-a45-a45-s','armorextend-ae-rear-diffuser-for-mercedes-benz-w177-a220-a35-a45-carbon-fiber','armorextend-ae-carbon-fiber-hood-for-mercedes-benz-cla45-cla35-a45-a35-w177-c118-x118','takd-carbon-side-skirts-for-mercedes-benz-w177-a-class-a220-a35-a45']},
+ {id:'m4-f82-splitters',make:'BMW',model:'M4 Coupé',chassis:'F82',kit:'Splitter set, skirts & LED stop light',style:'Splitter kit',
+  note:'A complete lip kit for the F82: front splitter, side skirt diffusers, rear side splitters, rear valance and the F1-style LED stop light.',
+  photos:[['rear-side-splitters-v-2-bmw-m4-f82',0],['front-splitter-bmw-m4-f82',1],['led-stop-light-bmw-m4-f82',4],['side-skirts-diffusers-v-2-bmw-m4-f82',0],['rear-valance-bmw-m4-f82',0],['front-splitter-bmw-m4-f82',0]],
+  parts:['front-splitter-bmw-m4-f82','side-skirts-diffusers-v-2-bmw-m4-f82','rear-side-splitters-v-2-bmw-m4-f82','rear-valance-bmw-m4-f82','led-stop-light-bmw-m4-f82']},
+ {id:'golf-mk7-robot-craftsman',make:'Volkswagen',model:'Golf R / GTI',chassis:'MK7 / MK7.5',kit:'Robot Craftsman aero',style:'Full aero',
+  note:'Robot Craftsman front bumper and lip, vented carbon bonnet, side skirts and the ROBOT grille for the Mk7 and Mk7.5 Golf.',
+  photos:[['robot-craftsman-side-skirts-extensions',4],['robot-craftsman-hood-bonnet',3],['robot-craftsman-side-skirts-extensions',3],['robot-craftsman-front-grille-replacement-robot-emblem-cover',4],['robot-craftsman-hood-bonnet',2],['robot-craftsman-side-skirts-extensions',2]],
+  parts:['robot-craftsman-front-lip-front-bumper','robot-craftsman-hood-bonnet','robot-craftsman-side-skirts-extensions','robot-craftsman-front-grille-replacement-robot-emblem-cover']},
+ {id:'m3-g80-prepreg',make:'BMW',model:'M3 Saloon',chassis:'G80',kit:'Prepreg carbon splitter set',style:'Carbon',
+  note:'Dry prepreg carbon front splitter, side skirt extensions and rear pieces for the G80 M3.',
+  photos:[['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g80-sedan',0],['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g80-sedan',4],['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g80-sedan',2]],
+  parts:['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g80-sedan']},
+ {id:'rs3-8y-tcr',make:'Audi',model:'RS3 Saloon',chassis:'8Y',kit:'CMST LMS TCR carbon body kit',style:'Race',
+  note:'CMST Tuning’s full carbon body kit in the style of the RS3 LMS TCR race car: wide arches, big wing, race front and rear.',
+  photos:[['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber',0],['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber',3],['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber',4],['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber',1],['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber',2]],
+  parts:['cmst-tuning-audi-rs3-lms-tcr-8y-bodykit-full-carbon-fiber']},
+ {id:'c63-w205-splitters',make:'Mercedes-Benz',model:'C63 AMG Saloon / Estate',chassis:'W205 / S205',kit:'Splitter set',style:'Splitter kit',
+  note:'Front splitter, side skirt diffusers and rear splitters for the W205 and S205 C63.',
+  photos:[['set-of-splitters-mercedes-amg-c63-sedan-estate-w205-s205',0],['set-of-splitters-mercedes-amg-c63-sedan-estate-w205-s205',1],['set-of-splitters-mercedes-amg-c63-sedan-estate-w205-s205',3]],
+  parts:['set-of-splitters-mercedes-amg-c63-sedan-estate-w205-s205']},
+ {id:'m135i-f40-splitters',make:'BMW',model:'M135i',chassis:'F40',kit:'Splitter set V.2',style:'Splitter kit',
+  note:'Front splitter, side skirts, rear side splitters and rear valance for the F40 M135i.',
+  photos:[['set-of-splitters-v-2-bmw-m135i-f40',1],['set-of-splitters-v-2-bmw-m135i-f40',0],['set-of-splitters-v-2-bmw-m135i-f40',3],['set-of-splitters-v-2-bmw-m135i-f40',4]],
+  parts:['set-of-splitters-v-2-bmw-m135i-f40']},
+ {id:'golf-mk7-carbon-oem',make:'Volkswagen',model:'Golf R / GTI',chassis:'MK7 / MK7.5',kit:'CMST & Karbel carbon OEM+',style:'Carbon',
+  note:'Clearview glass bonnet and roof spoiler from CMST, Karbel carbon fenders and upper valences, plus carbon arch guards.',
+  photos:[['cmst-tuning-rear-roof-spoiler',4],['cmst-tuning-v2-clearview-glass-hood-bonnet',0],['karbel-carbon-front-fenders',0],['cmst-tuning-v2-clearview-glass-hood-bonnet',4]],
+  parts:['cmst-tuning-v2-clearview-glass-hood-bonnet','cmst-tuning-rear-roof-spoiler','karbel-carbon-front-fenders','karbel-carbon-upper-valences','vw-mk7-mk7-5-gti-golf-r-carbon-fibre-arch-guards-mud-flaps']},
+ {id:'m5-f90-splitters',make:'BMW',model:'M5',chassis:'F90',kit:'Splitter set V.2',style:'Splitter kit',
+  note:'Front splitter, side skirt diffusers and rear splitters for the F90 M5.',
+  photos:[['set-of-splitters-v-2-bmw-m5-f90',1],['set-of-splitters-v-2-bmw-m5-f90',0],['set-of-splitters-v-2-bmw-m5-f90',2],['set-of-splitters-v-2-bmw-m5-f90',4]],
+  parts:['set-of-splitters-v-2-bmw-m5-f90']},
+ {id:'golf-r-mk8-5-splitters',make:'Volkswagen',model:'Golf R',chassis:'MK8.5',kit:'Splitter set V.6',style:'Splitter kit',
+  note:'Front splitter, side skirts and rear splitters for the facelifted Mk8 Golf R hatch.',
+  photos:[['set-of-splitters-v-6-volkswagen-golf-r-hatchback-mk8-facelift',0],['set-of-splitters-v-6-volkswagen-golf-r-hatchback-mk8-facelift',1]],
+  parts:['set-of-splitters-v-6-volkswagen-golf-r-hatchback-mk8-facelift']},
+ {id:'m3-g81-touring',make:'BMW',model:'M3 Touring',chassis:'G81',kit:'Prepreg carbon splitter set',style:'Carbon',
+  note:'Dry prepreg carbon splitters front, side and rear for the G81 M3 Touring.',
+  photos:[['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g81-touring',0],['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g81-touring',2],['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g81-touring',3]],
+  parts:['set-of-prepreg-carbon-fiber-splitters-bmw-m3-g81-touring']},
+ {id:'m4-g82-carbon',make:'BMW',model:'M4 Coupé',chassis:'G82',kit:'Splitter set & carbon LED wing',style:'Carbon',
+  note:'A full splitter set and the carbon swan-neck spoiler with LED uprights for the G82 M4.',
+  photos:[['set-of-splitters-bmw-m4-coupe-g82-g82-facelift',0],['carbon-spoiler-with-external-brackets-uprights-led-bmw-m4-g82-g82-facelift-m440i-4-m-pack-g22-g22-facelift',0],['set-of-splitters-bmw-m4-coupe-g82-g82-facelift',4]],
+  parts:['set-of-splitters-bmw-m4-coupe-g82-g82-facelift','carbon-spoiler-with-external-brackets-uprights-led-bmw-m4-g82-g82-facelift-m440i-4-m-pack-g22-g22-facelift']},
+ {id:'m3-f80-splitters',make:'BMW',model:'M3 Saloon',chassis:'F80',kit:'Front splitter, skirts & rear splitters',style:'Splitter kit',
+  note:'Front splitter, side skirt diffusers and rear side splitters for the F80 M3.',
+  photos:[['front-splitter-bmw-m3-f80',0],['front-splitter-bmw-m3-f80',1],['side-skirts-diffusers-bmw-m3-f80',2]],
+  parts:['front-splitter-bmw-m3-f80','side-skirts-diffusers-bmw-m3-f80','rear-side-splitters-nbsp-bmw-m3-f80']},
+ {id:'m3-f80-red',make:'BMW',model:'M3 Saloon',chassis:'F80',kit:'Splitter with intake frames & boot spoiler',style:'Splitter kit',
+  note:'Front splitter with frames for the side air intakes, and a boot spoiler, for the F80 M3.',
+  photos:[['front-splitter-frames-for-side-air-intakes-bmw-m3-f80',1],['front-splitter-frames-for-side-air-intakes-bmw-m3-f80',0],['front-splitter-frames-for-side-air-intakes-bmw-m3-f80',2],['spoiler-bmw-m3-f80',0]],
+  parts:['front-splitter-frames-for-side-air-intakes-bmw-m3-f80','spoiler-bmw-m3-f80']},
+ {id:'a-class-w177-geex',make:'Mercedes-Benz',model:'A-Class',chassis:'W177',kit:'Geex Village Punkt front lip',style:'Splitter kit',
+  note:'The Punkt-style front lip from Geex Village for the W177 A-Class.',
+  photos:[['geex-village-punkt-style-front-lip-for-mercedes-benz-a-class-w177',2],['geex-village-punkt-style-front-lip-for-mercedes-benz-a-class-w177',0],['geex-village-punkt-style-front-lip-for-mercedes-benz-a-class-w177',4],['geex-village-punkt-style-front-lip-for-mercedes-benz-a-class-w177',1]],
+  parts:['geex-village-punkt-style-front-lip-for-mercedes-benz-a-class-w177']},
+ {id:'c63-w206-splitters',make:'Mercedes-Benz',model:'C63 AMG Saloon / Estate',chassis:'W206 / S206',kit:'Splitter set',style:'Splitter kit',
+  note:'Front splitter, side skirts and rear splitters for the new W206 and S206 C63.',
+  photos:[['set-of-splitters-mercedes-amg-c63-sedan-estate-w206-s206',0],['set-of-splitters-mercedes-amg-c63-sedan-estate-w206-s206',1],['set-of-splitters-mercedes-amg-c63-sedan-estate-w206-s206',2],['set-of-splitters-mercedes-amg-c63-sedan-estate-w206-s206',3]],
+  parts:['set-of-splitters-mercedes-amg-c63-sedan-estate-w206-s206']},
+ {id:'rs3-8y-sportback-splitters',make:'Audi',model:'RS3 Sportback',chassis:'8Y',kit:'Splitter set V.2',style:'Splitter kit',
+  note:'Front splitter, side skirts and rear splitters for the RS3 Sportback 8Y.',
+  photos:[['set-of-splitters-v-2-audi-rs3-sportback-8y-facelift',0],['set-of-splitters-v-2-audi-rs3-sportback-8y-facelift',1]],
+  parts:['set-of-splitters-v-2-audi-rs3-sportback-8y-facelift']},
+ {id:'rs3-8y-saloon-cmst-spoiler',make:'Audi',model:'RS3 / S3 Saloon',chassis:'8Y',kit:'CMST carbon boot spoiler',style:'Carbon',
+  note:'A carbon ducktail boot spoiler from CMST Tuning for the 8Y and 8Y.5 saloon.',
+  photos:[['cmst-tuning-rear-spoiler-for-audi-rs3-s3-a3-8y-8y-5-sedan-carbon-fiber',0],['cmst-tuning-rear-spoiler-for-audi-rs3-s3-a3-8y-8y-5-sedan-carbon-fiber',2],['cmst-tuning-rear-spoiler-for-audi-rs3-s3-a3-8y-8y-5-sedan-carbon-fiber',3]],
+  parts:['cmst-tuning-rear-spoiler-for-audi-rs3-s3-a3-8y-8y-5-sedan-carbon-fiber']},
+ {id:'rsq3-f3-splitters',make:'Audi',model:'RS Q3 Sportback',chassis:'F3',kit:'Splitter set',style:'Splitter kit',
+  note:'Front splitter, side skirts and rear splitters for the RS Q3 Sportback.',
+  photos:[['set-of-splitters-audi-rsq3-sportback-f3',0],['set-of-splitters-audi-rsq3-sportback-f3',1],['set-of-splitters-audi-rsq3-sportback-f3',4]],
+  parts:['set-of-splitters-audi-rsq3-sportback-f3']},
+ {id:'m240i-g42-splitters',make:'BMW',model:'M240i Coupé',chassis:'G42',kit:'Splitter set',style:'Splitter kit',
+  note:'Front splitter, side skirts and rear splitters for the G42 M240i.',
+  photos:[['set-of-splitters-bmw-2-coupe-m240i-g42',0],['set-of-splitters-bmw-2-coupe-m240i-g42',4]],
+  parts:['set-of-splitters-bmw-2-coupe-m240i-g42']},
+ {id:'tt-rs-8j-splitter',make:'Audi',model:'TT RS',chassis:'8J',kit:'Front splitter V.1',style:'Splitter kit',
+  note:'Front splitter V.1 for the 8J TT RS.',
+  photos:[['front-splitter-v-1-audi-tt-rs-8j',0],['front-splitter-v-1-audi-tt-rs-8j',2]],
+  parts:['front-splitter-v-1-audi-tt-rs-8j']},
+ {id:'m140i-f20-splitters',make:'BMW',model:'M140i',chassis:'F20',kit:'Splitter set V.1',style:'Splitter kit',
+  note:'Front splitter, side skirts, rear side splitters and diffuser for the facelifted F20 M140i.',
+  photos:[['set-of-splitters-v-1-bmw-m140i-f20-facelift',0],['set-of-splitters-v-1-bmw-m140i-f20-facelift',1]],
+  parts:['set-of-splitters-v-1-bmw-m140i-f20-facelift']},
+ {id:'e82-1-mpack',make:'BMW',model:'1 Series M-Pack Coupé',chassis:'E82',kit:'Front splitter & rear valance',style:'Splitter kit',
+  note:'Front splitter V.1 and rear valance for the E82 1 Series M-Pack coupé.',
+  photos:[['front-splitter-v-1-bmw-1-m-pack-e82',0],['rear-valance-bmw-1-m-pack-e82',2],['front-splitter-v-1-bmw-1-m-pack-e82',1]],
+  parts:['front-splitter-v-1-bmw-1-m-pack-e82','rear-valance-bmw-1-m-pack-e82']},
+ {id:'f30-3-mpack',make:'BMW',model:'3 Series M-Pack Saloon',chassis:'F30',kit:'Splitter, skirts & spoiler cap',style:'Splitter kit',
+  note:'Front splitter, side skirt diffusers and boot spoiler cap for the F30 3 Series M-Pack.',
+  photos:[['front-splitter-bmw-3-m-pack-f30-f30-facelift',2],['spoiler-cap-bmw-3-sedan-f30',0],['side-skirts-diffusers-bmw-3-m-pack-f30-f30-facelift',0],['front-splitter-bmw-3-m-pack-f30-f30-facelift',1]],
+  parts:['front-splitter-bmw-3-m-pack-f30-f30-facelift','side-skirts-diffusers-bmw-3-m-pack-f30-f30-facelift','spoiler-cap-bmw-3-sedan-f30']}
+];
+/* resolve a fitted build: parts + photos from the live catalogue; drops anything no longer listed */
+window.VH_resolveFitted=function(b){const P=window.VH_PRODUCTS||[];const by=h=>P.find(p=>p.h===h);
+  const items=b.parts.map(by).filter(Boolean);
+  const photos=b.photos.map(([h,i])=>{const p=by(h);return p&&p.img[i]?{u:p.img[i],p}:null}).filter(Boolean);
+  return Object.assign({},b,{kind:'fitted',car:b.make+' '+b.model+' '+b.chassis,items,photos,total:items.reduce((a,p)=>a+p.p,0)})};
