@@ -545,3 +545,11 @@ function init(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+/* ---------- phone menu tabs ---------- */
+(function(){
+  const tl=document.querySelector('.mn-tabs'); if(!tl) return; const tabs=[...tl.querySelectorAll('[data-mtab]')];
+  const pick=(t,focus)=>{ tabs.forEach(b=>{const on=b===t; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; const p=document.getElementById('mp-'+b.dataset.mtab); if(p) p.hidden=!on;}); if(focus) t.focus(); const b=t.closest('.dr-b'); if(b&&b.scrollTop>(tl.offsetTop||0)) b.scrollTop=tl.offsetTop; };
+  tl.addEventListener('click',e=>{const t=e.target.closest('[data-mtab]'); if(t) pick(t)});
+  tl.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement); if(i<0) return; let j=null; if(e.key==='ArrowRight')j=(i+1)%tabs.length; else if(e.key==='ArrowLeft')j=(i-1+tabs.length)%tabs.length; else if(e.key==='Home')j=0; else if(e.key==='End')j=tabs.length-1; if(j!=null){e.preventDefault();pick(tabs[j],true)}});
+})();

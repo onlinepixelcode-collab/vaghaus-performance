@@ -1,5 +1,5 @@
 /* VH-07B · THE STUDIO — 3D configurator on a showroom turntable (three.js r170 via car3d.mjs) */
-import * as M from './car3d.mjs';
+import * as M from './car3d.mjs?v=hdr1';
 const {THREE}=M; const VH=window.VH; const {$,$$,P,BYH,LS}=VH;
 const S=$('#studio'); const canvas=$('#vst-canvas'); const panel=$('#vst-panel'); const stage=$('.vst-stage',S);
 const e=VH.esc;
@@ -7,11 +7,8 @@ const e=VH.esc;
 /* ---------- cars (every model in car3d CARS) ---------- */
 const chIn=list=>p=>p.ch.some(c=>list.includes(c));
 const CARS=[
-  {id:'gt3',  n:'Porsche 911 GT3',     img:'assets/img/gt3-hero34-sm.webp', caps:{wheel:1,caliper:1,carbon:1,drop:1,tips:1,mirror:1,wing:1}, fit:()=>false},
-  {id:'turbo',n:'Porsche 911 Turbo S', img:'assets/img/ts-hero34.webp',      caps:{wheel:1,caliper:1,drop:1,tips:1,mirror:1}, fit:()=>false},
   {id:'g82',  n:'BMW M4 Competition',  img:'assets/img/m4-hero34-sm.webp',  caps:{wheel:1,caliper:1,carbon:1,roof:1,drop:1,tips:1,mirror:1}, fit:chIn(['G80','G81','G82','G83']), garage:{make:'BMW',model:'M4',ch:'G82',en:'S58',year:'2021+'}},
-  {id:'g87',  n:'BMW M2',              img:'assets/img/m2-hero34-sm.webp',  caps:{}, fit:chIn(['G87']), garage:{make:'BMW',model:'M2',ch:'G87',en:'S58',year:'2023+'}},
-  {id:'mcl',  n:'McLaren 750S',        img:'assets/img/mcl-hero34-sm.webp', caps:{}, fit:()=>false}
+  {id:'g87',  n:'BMW M2',              img:'assets/img/m2-hero34-sm.webp',  caps:{}, pinY:.88, fit:chIn(['G87']), garage:{make:'BMW',model:'M2',ch:'G87',en:'S58',year:'2023+'}}
 ].filter(c=>M.CARS[c.id]).map(c=>{const s=M.CARS[c.id];return Object.assign(c,{ch:s.ch,en:s.en,dims:s.dims,c:`${s.ch} · ${s.en}`})});
 const carOf=id=>CARS.find(c=>c.id===id)||CARS[0];
 
@@ -45,7 +42,7 @@ const SYS=[['aero','Aero & carbon',['aero','carbon','lighting']],['power','Power
 function partsFor(car){ const fit=P.filter(car.fit); return fit.length?fit:UNIV; }
 
 /* ---------- state ---------- */
-const def={car:'gt3',paint:'#E1251B',ptype:'solid',pname:'VagHaus Red',finish:'gloss',roof:true,cf:'gloss',wheel:'#141517',caliper:'#E1251B',tint:'35',tips:'polished',mirror:'body',wing:true,drop:0,light:'show',bg:'auto',speed:'normal',parts:[],notes:'',tags:[]};
+const def={car:'g82',paint:'#E1251B',ptype:'solid',pname:'VagHaus Red',finish:'gloss',roof:true,cf:'gloss',wheel:'#141517',caliper:'#E1251B',tint:'35',tips:'polished',mirror:'body',wing:true,drop:0,light:'show',bg:'auto',speed:'normal',parts:[],notes:'',tags:[]};
 const fresh=()=>Object.assign({},def,{parts:[],tags:[]});
 let st=fresh();
 function load(o){ if(!o||typeof o!=='object') return; for(const k in def) if(o[k]!==undefined) st[k]=o[k];
@@ -280,6 +277,10 @@ S.addEventListener('click',ev=>{
   const z=t.closest('[data-zoom]'); if(z){zoom(z.dataset.zoom);return}
   const v=t.closest('[data-view]'); if(v){view(v.dataset.view);return}
   const a=t.closest('[data-vst]'); if(a){act(a.dataset.vst);return}
+  const md=t.closest('[data-mode]'); if(md){ md.dataset.mode==='bonnet'?setBonnet(!bonnetOn):setXray(!xrayOn); return}
+  const pn=t.closest('[data-pin]'); if(pn){ openPin(pn.dataset.pin); return}
+  const pa=t.closest('[data-pin-all]'); if(pa){ closePin(); const k=pa.dataset.pinAll; if(k==='wheels') goStep(2); else {psys=k; goStep(4);} openPanel(true); return}
+  if(t.closest('[data-pin-x]')){ closePin(); return}
   const hs=t.closest('[data-hot]'); if(hs){ const k=hs.dataset.hot; if(k==='wheels') goStep(2); else {psys=k; goStep(4);} openPanel(true); return}
   if(t.closest('[data-vst-panel]')) openPanel(!panel.classList.contains('open'));
 });
@@ -290,7 +291,7 @@ S.addEventListener('input',ev=>{const t=ev.target;
   if(t.matches('[data-drop]')){st.drop=+t.value;$('#vst-dropv').textContent='−'+st.drop+' mm';apply();updTotal()}
   if(t.matches('[data-notes]')){st.notes=t.value;$('[data-ncount]').textContent=t.value.length;clearTimeout(t._t);t._t=setTimeout(updTotal,350)}
   if(t.matches('[data-pq]')){pq=t.value;clearTimeout(t._t);t._t=setTimeout(()=>{const pos=t.selectionStart;renderPanel();const n=$('[data-pq]');n.focus();n.setSelectionRange(pos,pos)},250)}});
-S.addEventListener('change',ev=>{const t=ev.target; if(t.dataset.part){const h=t.dataset.part;st.parts=t.checked?[...new Set(st.parts.concat(h))]:st.parts.filter(x=>x!==h);updTotal();VH.track('studio_part',{h,on:t.checked})} if(t.matches('[data-custom]'))renderPanel()});
+S.addEventListener('change',ev=>{const t=ev.target; if(t.dataset.part){const h=t.dataset.part;st.parts=t.checked?[...new Set(st.parts.concat(h))]:st.parts.filter(x=>x!==h);updTotal(); syncPinChecks(); if(t.closest('.vst-pop')&&step===4) renderPanel();VH.track('studio_part',{h,on:t.checked})} if(t.matches('[data-custom]'))renderPanel()});
 const isMob=()=>matchMedia('(max-width: 820px)').matches;
 function openPanel(on){ panel.classList.toggle('open',on); $$('[data-vst-panel][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded',on)); if(on&&isMob()) setTimeout(()=>$('.vst-body',S).focus({preventScroll:true}),300); }
 document.addEventListener('keydown',ev=>{ if(ev.key==='Escape'&&panel.classList.contains('open')&&isMob()) openPanel(false); });
@@ -441,7 +442,7 @@ function backdrop(){ const d=isDark(); S.dataset.bg=d?'dark':'light'; if(!scene|
   const fc=d?0x131417:0xe4e4e0; scene.fog=new THREE.Fog(fc,9,24);
   scene.environment=d?envD:envL;
   plinth.floorM.color.set(d?0x0c0c0e:0xe2e2de); plinth.floorM.roughness=d?.55:.5; plinth.floorM.metalness=0; plinth.floorM.envMapIntensity=d?.12:.5;
-  const tm=plinth.top.material[1]; tm.map&&tm.map.dispose(); tm.map=plinthTex(d); tm.needsUpdate=true;
+  const tm=plinth.top.material[1]; tm.map&&tm.map.dispose(); tm.map=plinthTex(d); tm.needsUpdate=true; tm.envMapIntensity=d?.3:.65;
   plinth.base.material.color.set(d?0x17181b:0xbfc0bd); plinth.halo.material.opacity=d?.4:.18; plinth.sh.material.opacity=d?.88:.6;
   lightPreset(); }
 function lightPreset(){ if(!scene||!plinth) return; const d=isDark(), L=st.light;
@@ -457,9 +458,10 @@ function applyPaint(Pm,hex,finish,type){
   const met={solid:0,metallic:.6,pearl:.38,shift:.6}[type]??.5;
   Pm.iridescence=type==='pearl'?.45:type==='shift'?1:0; Pm.iridescenceIOR=type==='shift'?2.1:1.6; Pm.iridescenceThicknessRange=type==='shift'?[250,950]:[180,480];
   Pm.sheenRoughness=.8; Pm.sheenColor.copy(Pm.color).multiplyScalar(1.2);
-  if(finish==='matte'){ Pm.metalness=met*.25; Pm.roughness=.8; Pm.clearcoat=0; Pm.clearcoatRoughness=1; Pm.specularIntensity=.2; Pm.envMapIntensity=.5; Pm.sheen=.35; }
-  else if(finish==='satin'){ Pm.metalness=met*.55; Pm.roughness=.48; Pm.clearcoat=.6; Pm.clearcoatRoughness=.32; Pm.specularIntensity=.4; Pm.envMapIntensity=.8; Pm.sheen=.1; }
-  else { Pm.metalness=met*.62; Pm.roughness=type==='solid'?.3:.36; Pm.clearcoat=1; Pm.clearcoatRoughness=.03; Pm.specularIntensity=type==='solid'?.45:.55; Pm.envMapIntensity=1; Pm.sheen=0; }
+  // values matched to the Argentum configurator (real HDR studio light; neutral tone mapping keeps paint hues true)
+  if(finish==='matte'){ Pm.metalness=met*.12; Pm.roughness=.82; Pm.clearcoat=0; Pm.clearcoatRoughness=.8; Pm.specularIntensity=.35; Pm.envMapIntensity=.9; Pm.sheen=.2; }
+  else if(finish==='satin'){ Pm.metalness=.05+met*.3; Pm.roughness=.48; Pm.clearcoat=.35; Pm.clearcoatRoughness=.4; Pm.specularIntensity=.5; Pm.envMapIntensity=.8; Pm.sheen=.08; }
+  else { Pm.metalness=met*.7; Pm.roughness=type==='solid'?.2:.3; Pm.clearcoat=1; Pm.clearcoatRoughness=.04; Pm.specularIntensity=type==='solid'?.5:.7; Pm.envMapIntensity=1.1; Pm.sheen=0; }
   Pm.needsUpdate=true;
 }
 function apply(){
@@ -485,6 +487,98 @@ function wire(id){
   for(const k of ['mirror_L','mirror_R']){ const p=ctl.parts[k]; if(!p) continue; p.traverse(o=>{ if(!o.isMesh) return;
     if(Array.isArray(o.material)) o.material.forEach((m,i)=>{ if(m===mats.paint) mirrorMeshes.push([o,i]); }); else if(o.material===mats.paint) mirrorMeshes.push([o,-1]); }); }
 }
+
+/* ---------- look inside: part pins, bonnet, under-the-skin view ---------- */
+// zones in car space: [lateral -.5..5, height 0..1, length: front +.5 .. rear -.5]
+const PIN_DEF=[
+  {k:'ecu',    n:'ECU & tuning',          sys:'power',  part:'enginecover',             f:[0,.74,.30],  tech:1, m:p=>p.c.some(c=>c==='ecu'||c==='packages')},
+  {k:'intake', n:'Intakes & turbo inlet', sys:'power',  part:'v8_intake',               f:[.2,.72,.37], tech:1, m:p=>p.c.some(c=>c==='intakes'||c==='turbo')},
+  {k:'bay',    n:'Engine bay',            sys:'power',  part:'strutbrace_F',            f:[-.2,.74,.22],tech:1, m:p=>/strut|oil cooler|brace/i.test(p.t)},
+  {k:'front',  n:'Front lip & splitters', sys:'aero',   part:'bumper_F',                f:[0,.22,.5],          m:p=>p.c.includes('aero')&&/lip|splitter|vent|widebody|body kit/i.test(p.t)},
+  {k:'grille', n:'Grilles',               sys:'aero',   part:'grille_F_competi',        f:[0,.42,.5],          m:p=>/grille/i.test(p.t)},
+  {k:'side',   n:'Side skirts',           sys:'aero',   part:'sideskirt',               f:[.5,.12,0],          m:p=>/skirt/i.test(p.t)},
+  {k:'wing',   n:'Spoilers',              sys:'aero',   part:'trunk',                   f:[0,.8,-.44],         m:p=>/spoiler|wing/i.test(p.t)},
+  {k:'diff',   n:'Diffuser & rear spats', sys:'aero',   part:'diffuser',                f:[0,.16,-.5],         m:p=>/diffuser|spat/i.test(p.t)},
+  {k:'exhaust',n:'Exhaust',               sys:'power',  part:'exhaust_double_straight', f:[.22,.16,-.5], tech:1, m:p=>p.c.includes('exhausts')},
+  {k:'lights', n:'Lighting',              sys:'aero',   part:'taillight_L',             f:[.38,.55,-.48],      m:p=>p.c.includes('lighting')},
+  {k:'cabin',  n:'Interior',              sys:'aero',   part:'interior',                f:[0,.62,-.02],        m:p=>p.c.includes('interior')}
+];
+const TECH_RX=/engine|v8_|intake|intercooler|radiator|radsupport|exh|muffler|diff(?!user)|heatshield|strut|spring|shock|brakedisc|caliper|hub_|BRAKE|Brake|Exhaust/;
+let PINS=[], pinEls=[], pinOpen=null, bonnetOn=false, xrayOn=false, hinge=null, hingeK=0, XM=null;
+function carProducts(car){ return P.filter(p=>car.fit(p)||(p.en||[]).includes(car.en)); }
+function localPoint(f){ // car-space fraction -> root-local point
+  const b=ctl.box, c=b.getCenter(new THREE.Vector3()), z=ctl.size.z>=ctl.size.x, fr=carOf(st.car).front||1, side=carOf(st.car).side||1;
+  const lat=f[0]*(z?ctl.size.x:ctl.size.z)*side, lon=f[2]*(z?ctl.size.z:ctl.size.x)*fr, y=b.min.y+f[1]*(carOf(st.car).pinY||1)*ctl.size.y;
+  return z?new THREE.Vector3(c.x+lat,y,c.z+lon):new THREE.Vector3(c.x+lon,y,c.z+lat);
+}
+function buildPins(){
+  closePin(); const car=carOf(st.car), all=carProducts(car); let n=0;
+  PINS=PIN_DEF.map(d=>({...d,items:all.filter(d.m)})).filter(d=>d.items.length).map(d=>{
+    const o=ctl.parts[d.part]; let lp;
+    if(o){ const bb=new THREE.Box3(); ctl.root.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(ctl.root.matrixWorld).invert();
+      o.traverse(m=>{ if(m.isMesh&&m.geometry){ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld))); } });
+      lp=bb.isEmpty()?localPoint(d.f):bb.getCenter(new THREE.Vector3()); if(d.k==='wing') lp.y=bb.max.y; }
+    else lp=localPoint(d.f);
+    return {...d,lp,no:++n};
+  });
+  $('.vst-hots',S).innerHTML=PINS.map(p=>`<button type="button" class="vst-hot${p.tech?' tech':''}" data-pin="${p.k}" aria-label="${e(p.n)}: ${p.items.length} part${p.items.length>1?'s':''} for this car"><i>${String(p.no).padStart(2,'0')}</i><span>${e(p.n)} <em>${p.items.length}</em></span></button>`).join('');
+  pinEls=$$('.vst-hot',S);
+}
+const _w=new THREE.Vector3(), _c=new THREE.Vector3();
+function placePins(r,v){
+  if(!PINS.length) return; ctl.root.getWorldPosition(_c); _c.y+=ctl.size.y*.4; const dc=cam.position.distanceTo(_c);
+  PINS.forEach((p,i)=>{ const el=pinEls[i]; if(!el) return; _w.copy(p.lp); ctl.root.localToWorld(_w); const back=cam.position.distanceTo(_w)>dc+ctl.size.x*.12&&!xrayOn;
+    v.copy(_w).project(cam); el.hidden=v.z>1; el.classList.toggle('back',back); el.style.transform=`translate(${(v.x*.5+.5)*r.width}px,${(-v.y*.5+.5)*r.height}px)`; });
+}
+function openPin(k){
+  const p=PINS.find(x=>x.k===k); if(!p) return; pinOpen=k; pinEls.forEach(el=>el.classList.toggle('on',el.dataset.pin===k));
+  const pop=$('.vst-pop',S), list=p.items.slice().sort((a,b)=>a.p-b.p);
+  pop.innerHTML=`<div class="vst-pop-h"><span class="mono">${String(p.no).padStart(2,'0')} · ${list.length} part${list.length>1?'s':''} fit this ${e(carOf(st.car).n)}</span><b>${e(p.n)}</b><button type="button" class="vst-pop-x" data-pin-x aria-label="Close">×</button></div>
+    <div class="vst-pop-l">${list.map(x=>`<label class="vst-pop-i"><img src="${VH.img(x.img[0],120)}" alt="" width="52" height="52" loading="lazy"><span><em class="mono">${e(x.b)}</em><b>${e(x.t)}</b><i class="price">${VH.money(x.p)}</i></span><input type="checkbox" data-part="${x.h}"${st.parts.includes(x.h)?' checked':''}><s aria-hidden="true"></s></label>`).join('')}</div>
+    <div class="vst-pop-f"><button type="button" class="btn btn-sm btn-red" data-pin-all="${p.sys}">All options</button><a class="btn btn-sm" href="product.html?h=${encodeURIComponent(list[0].h)}" target="_blank" rel="noopener">View first part</a></div>`;
+  pop.hidden=false; requestAnimationFrame(()=>pop.classList.add('on'));
+  if(p.tech&&ctl.parts.hood&&!bonnetOn&&!xrayOn) setBonnet(true);
+  VH.track('studio_pin',{car:st.car,pin:k});
+}
+function closePin(){ pinOpen=null; pinEls.forEach(el=>el.classList.remove('on')); const pop=$('.vst-pop',S); if(pop){ pop.classList.remove('on'); pop.hidden=true; } }
+function syncPinChecks(){ $$('.vst-pop [data-part]',S).forEach(i=>i.checked=st.parts.includes(i.dataset.part)); }
+function modeBtns(){ const b=$('[data-mode="bonnet"]',S), x=$('[data-mode="xray"]',S); if(b){ b.hidden=!(ctl&&ctl.parts.hood); b.setAttribute('aria-pressed',bonnetOn); $('span',b).textContent=bonnetOn?'Close bonnet':'Open bonnet'; }
+  if(x){ x.setAttribute('aria-pressed',xrayOn); $('span',x).textContent=xrayOn?'Show paint':'Under the skin'; } S.classList.toggle('xray',xrayOn); }
+function modesReset(){ bonnetOn=false; xrayOn=false; hinge=null; hingeK=0; modeBtns(); }
+function setBonnet(on){
+  const h=ctl&&ctl.parts.hood; if(!h) return; bonnetOn=!!on;
+  if(!hinge){ // pivot at the hood's rear edge, in car space
+    ctl.root.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(ctl.root.matrixWorld).invert(), bb=new THREE.Box3();
+    h.traverse(m=>{ if(m.isMesh){ if(!m.geometry.boundingBox) m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,m.matrixWorld))); } });
+    const fr=carOf(st.car).front||1, pt=new THREE.Vector3((bb.min.x+bb.max.x)/2,bb.max.y,fr>0?bb.min.z:bb.max.z);
+    const piv=new THREE.Object3D(); h.parent.add(piv); h.parent.updateMatrixWorld(true); piv.position.copy(h.parent.worldToLocal(ctl.root.localToWorld(pt.clone())));
+    // rotation axis = car's lateral axis expressed in the parent's frame
+    const ax=new THREE.Vector3(1,0,0).transformDirection(ctl.root.matrixWorld); const pq=new THREE.Quaternion(); h.parent.getWorldQuaternion(pq); ax.applyQuaternion(pq.invert()).normalize();
+    piv.updateMatrixWorld(true); piv.attach(h); hinge={piv,ax,sign:-fr}; }
+  if(bonnetOn){ setSpin(false); if(!S.classList.contains('touched')) view('q34'); }
+  modeBtns(); VH.track('studio_bonnet',{on:bonnetOn});
+}
+function ghostMats(){ const d=isDark();
+  return {ghost:new THREE.MeshBasicMaterial({color:d?0x8fa0b3:0x2a3442,transparent:true,opacity:d?.07:.08,depthWrite:false,side:THREE.DoubleSide}),
+    hot:new THREE.MeshStandardMaterial({color:0x2a0806,emissive:0xff3b2f,emissiveIntensity:.9,roughness:.45,metalness:.4})}; }
+function setXray(on){
+  if(!ctl) return; xrayOn=!!on; if(!XM) XM=ghostMats();
+  const owner=o=>{let p=o,s='';while(p&&p!==ctl.root){s+=' '+(p.name||'');p=p.parent}return s};
+  ctl.root.traverse(o=>{ if(!o.isMesh||o.userData.edge) return;
+    if(xrayOn){ if(o.userData.m0===undefined){ o.userData.m0=o.material; o.userData.v0=o.visible; o.userData.tech=TECH_RX.test(owner(o)); }
+      o.material=o.userData.tech?XM.hot:XM.ghost; o.renderOrder=o.userData.tech?1:0; }
+    else if(o.userData.m0!==undefined){ o.material=o.userData.m0; o.renderOrder=0; } });
+  if(xrayOn&&!ctl._edges){ let big=0; ctl.root.traverse(o=>{ if(o.isMesh&&o.geometry.index&&o.geometry.index.count>900000) big=1; }); if(!big) ctl._edges=M.addEdges(ctl,{color:0xff6a5f,angle:32}); }
+  if(ctl._edges){ ctl._edges.setDraw(1); ctl._edges.mat.opacity=xrayOn?(isDark()?.32:.42):0; ctl._edges.lines.forEach(l=>l.visible=xrayOn); }
+  if(xrayOn){ setSpin(false); }
+  modeBtns(); VH.track('studio_xray',{on:xrayOn});
+}
+function tickModes(dt){
+  if(!hinge) return; const goal=bonnetOn?1:0; if(Math.abs(goal-hingeK)<.001) return;
+  hingeK+=(goal-hingeK)*Math.min(1,dt*(VH.RM?60:5)); if(Math.abs(goal-hingeK)<.002) hingeK=goal;
+  const k=hingeK<.5?2*hingeK*hingeK:1-Math.pow(-2*hingeK+2,2)/2; hinge.piv.quaternion.setFromAxisAngle(hinge.ax,hinge.sign*.95*k);
+}
+
 let hotEls=[], HOTS=[];
 const hotsVisible=on=>{ $('.vst-hots',S).style.visibility=on?'':'hidden'; };
 async function swapCar(){
@@ -503,9 +597,7 @@ async function swapCar(){
   const kids=ctl.root.children.length===1&&ctl.root.children[0].children.length>1?ctl.root.children[0].children:ctl.root.children;
   if(caps().drop) kids.forEach(o=>{ if(!/wheel|tire|tyre|caliper|brake|corner|disc|hub/i.test(o.name||'')){o.userData.y0=o.position.y;bodyParts.push(o)} });
   const sp=viewPos('q34'); cam.position.copy(sp.p); controls.target.copy(sp.t); $$('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view==='q34'));
-  const sysOf=t=>/wheel|brake/i.test(t)?'wheels':/carbon|aero|kit/i.test(t)?'aero':'power';
-  HOTS=(ctl.labels||[]).filter(l=>ctl.parts[l[3]]).slice(0,6).map(l=>[l[3],l[1]]);
-  $('.vst-hots',S).innerHTML=HOTS.map(([n,t])=>`<button type="button" class="vst-hot" data-hot="${sysOf(t)}" aria-label="${t}: show matching options"><i></i><span>${t}</span></button>`).join(''); hotEls=$$('.vst-hot',S);
+  modesReset(); buildPins();
   ld.hidden=true; S.classList.add('ready'); apply(); VH.track('studio_car',{car:st.car});
 }
 function resize(){ if(!R) return; const r=canvas.getBoundingClientRect(); if(!r.width||!r.height) return; R.setSize(r.width,r.height,false); cam.aspect=r.width/r.height; cam.fov=r.width<r.height?38:30; cam.updateProjectionMatrix();
@@ -522,14 +614,15 @@ async function boot3d(){
   lights.key=new THREE.DirectionalLight(0xffffff,1.1); lights.key.position.set(3,6,4); lights.rim=new THREE.DirectionalLight(0xffffff,.5); lights.rim.position.set(-5,3,-5);
   scene.add(lights.key,lights.rim);
   resize(); new ResizeObserver(resize).observe(canvas); backdrop();
+  M.hdrEnvironment?.(R)?.then(t=>{ envD=envL=t; backdrop(); }).catch(()=>{}); // real studio light; hex box stays as the instant fallback
   document.addEventListener('vh:theme',()=>{ if(st.bg==='auto') backdrop(); });
   await swapCar();
   const v=new THREE.Vector3(); let last=performance.now(), fr=0;
   R.setAnimationLoop(now=>{ const dt=Math.min(.05,(now-last)/1000); last=now;
     if(spinning&&!spinTo) plinth.spin.rotation.y+=dt*(SPEEDS.find(s=>s[0]===st.speed)||SPEEDS[1])[2];
-    anim&&anim(now); controls.update(); R.render(scene,cam); zoomLabel();
+    anim&&anim(now); tickModes(dt); controls.update(); R.render(scene,cam); zoomLabel();
     if(!ctl||(++fr&1)) return; const r=canvas.getBoundingClientRect();
-    HOTS.forEach(([n],i)=>{const el=hotEls[i]; if(!el) return; const a=M.anchor(ctl,n,v); if(!a){el.hidden=true;return} a.project(cam); el.style.transform=`translate(${(a.x*.5+.5)*r.width}px,${(-a.y*.5+.5)*r.height}px)`; el.hidden=a.z>1}); });
+    placePins(r,v); });
   VH.track('studio_ready');
 }
 
