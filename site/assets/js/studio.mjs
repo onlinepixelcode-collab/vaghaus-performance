@@ -536,11 +536,11 @@ function openPin(k){
   pop.innerHTML=`<div class="vst-pop-h"><span class="mono">${String(p.no).padStart(2,'0')} · ${list.length} part${list.length>1?'s':''} fit this ${e(carOf(st.car).n)}</span><b>${e(p.n)}</b><button type="button" class="vst-pop-x" data-pin-x aria-label="Close">×</button></div>
     <div class="vst-pop-l">${list.map(x=>`<label class="vst-pop-i"><img src="${VH.img(x.img[0],120)}" alt="" width="52" height="52" loading="lazy"><span><em class="mono">${e(x.b)}</em><b>${e(x.t)}</b><i class="price">${VH.money(x.p)}</i></span><input type="checkbox" data-part="${x.h}"${st.parts.includes(x.h)?' checked':''}><s aria-hidden="true"></s></label>`).join('')}</div>
     <div class="vst-pop-f"><button type="button" class="btn btn-sm btn-red" data-pin-all="${p.sys}">All options</button><a class="btn btn-sm" href="product.html?h=${encodeURIComponent(list[0].h)}" target="_blank" rel="noopener">View first part</a></div>`;
-  pop.hidden=false; requestAnimationFrame(()=>pop.classList.add('on'));
+  pop.hidden=false; S.classList.add('pop-open'); requestAnimationFrame(()=>pop.classList.add('on'));
   if(p.tech&&ctl.parts.hood&&!bonnetOn&&!xrayOn) setBonnet(true);
   VH.track('studio_pin',{car:st.car,pin:k});
 }
-function closePin(){ pinOpen=null; pinEls.forEach(el=>el.classList.remove('on')); const pop=$('.vst-pop',S); if(pop){ pop.classList.remove('on'); pop.hidden=true; } }
+function closePin(){ pinOpen=null; pinEls.forEach(el=>el.classList.remove('on')); const pop=$('.vst-pop',S); if(pop){ pop.classList.remove('on'); pop.hidden=true; } S.classList.remove('pop-open'); }
 function syncPinChecks(){ $$('.vst-pop [data-part]',S).forEach(i=>i.checked=st.parts.includes(i.dataset.part)); }
 function modeBtns(){ const b=$('[data-mode="bonnet"]',S), x=$('[data-mode="xray"]',S); if(b){ b.hidden=!(ctl&&ctl.parts.hood); b.setAttribute('aria-pressed',bonnetOn); $('span',b).textContent=bonnetOn?'Close bonnet':'Open bonnet'; }
   if(x){ x.setAttribute('aria-pressed',xrayOn); $('span',x).textContent=xrayOn?'Show paint':'Under the skin'; } S.classList.toggle('xray',xrayOn); }

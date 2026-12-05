@@ -126,3 +126,4 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - [x] Real studio light (Poly Haven "Studio Small 09" HDR, CC0) replaces the built-in light box, same as the Argentum configurator
 - [x] Gloss / satin / matte paint values matched to Argentum; turntable top toned down under the new light
 - [x] car3d.mjs import versioned (?v=hdr1) so browsers don't keep an old copy; bump it when car3d.mjs changes
+- [x] Phones: when a part sheet opens, the car and pins slide up above it (dock hides, sheet more compact) so the car stays in view
