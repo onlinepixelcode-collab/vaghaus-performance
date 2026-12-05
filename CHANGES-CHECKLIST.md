@@ -107,3 +107,8 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - [x] Dyno page "Full read-out": dyno sheet (peak kW/hp/PS, Nm/lb-ft, torque plateau, power band, average power, kW/L and hp/L), gain-by-rpm bar chart, part-by-part breakdown with rand per kW, rpm-by-rpm table, notes on crank vs wheels, altitude and same-day testing, and "Save graph as image".
 - [x] Compare tray fully hidden when empty (was peeking behind the phone bottom bar); when in use it sits above the bar and the Ask button.
 - [x] Phone bottom bar: thick white ring removed from the AI chat button.
+
+## Dyno: no sound, real pedal, modern gauges
+- [x] Sound removed from the dyno (button and audio code).
+- [x] Rev pedal redrawn as a brushed-metal accelerator with rubber grip strips, bolts and a floor hinge; tilts down when held, with a live throttle bar and percentage.
+- [x] Rev counters modernised: glowing red fill arc that follows the needle, slim needle with lit tip, triangle marker for "Now", cleaner ticks and numbers, and a 10-light shift-light row on the rev counter that lights up towards redline and flashes at the shift point.
