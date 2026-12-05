@@ -717,3 +717,19 @@ body.rev-in .ai-fab{opacity:0;pointer-events:none;transform:scale(.8)}
   .mbar .mb-ai-g{width:58px;height:58px;background:transparent;box-shadow:0 8px 20px rgba(0,0,0,.35)}
   .mbar .mb-ai-g svg{width:58px;height:58px}
 }
+
+/* ===== phone menu: 4 tabs under search ===== */
+.mn-tabs{position:sticky;top:-18px;z-index:3;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 -22px 18px;padding:10px 22px;background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.mn-tabs button{min-width:0;height:40px;padding:0 4px;border-radius:12px;border:1px solid var(--line-2);background:transparent;color:var(--meta);font:600 .62rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mn-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.mn-tabs button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.mn-panel[hidden]{display:none}
+.mn-panel{animation:mnIn .25s var(--ease)}
+@keyframes mnIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mnav .dr-b .mn-panel .mn-sys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;overflow:visible;margin:0;padding:0}
+.mnav .dr-b .mn-panel .mn-sys a{flex:none}
+.mnav .dr-b .mn-panel .mn-sys img{width:100%;height:auto;aspect-ratio:1}
+.mnav .dr-b .mn-panel .mn-brands a{min-height:42px;font-size:.8rem}
+.mnav .dr-b .mn-panel .mn-plat a{min-height:120px}
+.mn-search{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.mn-panel{animation:none}}

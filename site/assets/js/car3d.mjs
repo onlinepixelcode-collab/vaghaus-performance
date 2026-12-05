@@ -47,6 +47,14 @@ export function hexEnvironment(renderer,{light=false}={}){
   return tex;
 }
 
+/* Photographed studio light (Poly Haven "Studio Small 09", CC0) for realistic paint reflections. */
+const envCache={};
+export function hdrEnvironment(renderer,url='assets/models/studio_small_09_1k.hdr'){
+  if(!envCache[url]) envCache[url]=import('three/addons/loaders/RGBELoader.js').then(({RGBELoader})=>new Promise((res,rej)=>new RGBELoader().load(url,hdr=>{
+    const pm=new THREE.PMREMGenerator(renderer); const t=pm.fromEquirectangular(hdr).texture; hdr.dispose(); pm.dispose(); res(t); },undefined,rej)));
+  return envCache[url];
+}
+
 export function carbonTexture(){
   const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d');
   x.fillStyle='#141518'; x.fillRect(0,0,128,128);

@@ -112,3 +112,17 @@ Status: ✅ done and checked · 🔧 in progress · ⏸ on hold (your call)
 - [x] Sound removed from the dyno (button and audio code).
 - [x] Rev pedal redrawn as a brushed-metal accelerator with rubber grip strips, bolts and a floor hinge; tilts down when held, with a live throttle bar and percentage.
 - [x] Rev counters modernised: glowing red fill arc that follows the needle, slim needle with lit tip, triangle marker for "Now", cleaner ticks and numbers, and a 10-light shift-light row on the rev counter that lights up towards redline and flashes at the shift point.
+
+## Studio + phone menu tabs
+- [x] Studio shows only the cars we sell parts for: BMW M4 Competition (G82) and BMW M2 (G87); opens on the M4. Porsche GT3, Turbo S and McLaren removed. Homepage Studio card image is now the M4.
+- [x] Phone menu: four tabs under the search bar (Menu, Categories, Brands, Platforms); categories shown as a 3-column picture grid.
+
+## Studio: look inside + realistic paint (Dec 2026)
+- [x] Numbered part pins on the car (ECU, intakes, engine bay, front lip, grilles, side skirts, spoilers, diffuser, exhaust, lighting, interior); only zones with real listed parts show, with live counts
+- [x] Tap a pin: popover lists the real products for that area with add/remove ticks (synced with the Parts step)
+- [x] "Open bonnet" (M4): hood hinges open at its rear edge; engine pins open it automatically
+- [x] "Under the skin": body turns see-through, engine/exhaust/brake parts glow red (like the homepage heart section)
+- [x] M2: pins placed for its shape; bonnet button hidden (its model is one piece)
+- [x] Real studio light (Poly Haven "Studio Small 09" HDR, CC0) replaces the built-in light box, same as the Argentum configurator
+- [x] Gloss / satin / matte paint values matched to Argentum; turntable top toned down under the new light
+- [x] car3d.mjs import versioned (?v=hdr1) so browsers don't keep an old copy; bump it when car3d.mjs changes

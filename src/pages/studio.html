@@ -1,19 +1,20 @@
-<!--{"key":"studio","nav":"studio","sheet":"VH-07B","name":"THE STUDIO","three":true,"nolenis":true,"css":["studio.css"],"scripts":["studio.mjs"],"title":"The Studio — build it in 3D","desc":"The VagHaus Studio: pick a Porsche 911 GT3, Porsche 911 Turbo S, BMW M4, BMW M2 or McLaren 750S on a turntable, change paint, gloss, satin or matte finish, wheels, calipers, tint and stance in 3D, add real catalogue parts, save the build to My Garage and print a branded build sheet."}-->
+<!--{"key":"studio","nav":"studio","sheet":"VH-07B","name":"THE STUDIO","three":true,"nolenis":true,"css":["studio.css"],"scripts":["studio.mjs"],"title":"The Studio — build it in 3D","desc":"The VagHaus Studio: pick a BMW M4 Competition or BMW M2 on a turntable, change paint, gloss, satin or matte finish, wheels, calipers, tint and stance in 3D, add real catalogue parts, save the build to My Garage and print a branded build sheet."}-->
 <section class="vst" id="studio" aria-label="The Studio 3D configurator">
   <div class="vst-stage">
     <canvas id="vst-canvas" aria-label="3D car on a turntable. Drag to orbit, scroll or pinch to zoom." data-cursor="drag"></canvas>
     <div class="vst-hots" aria-hidden="false"></div>
+    <div class="vst-pop" role="dialog" aria-label="Parts for this area" hidden></div>
 
     <div class="vst-load" role="status" aria-live="polite">
       <div class="vst-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="tr"/><circle cx="60" cy="60" r="52" class="fg" pathLength="100"/></svg><b>0%</b></div>
       <span class="mono">Rolling <em data-vst-loadname>the car</em> onto the turntable</span>
     </div>
-    <div class="vst-fallback" hidden><img data-vst-poster src="assets/img/gt3-hero34.webp" alt="" width="2400" height="1350"><p class="mono">3D needs WebGL 2 on this device. You can still choose paint and parts, save the build and print the build sheet.</p></div>
+    <div class="vst-fallback" hidden><img data-vst-poster src="assets/img/m4-hero34.webp" alt="" width="2400" height="1350"><p class="mono">3D needs WebGL 2 on this device. You can still choose paint and parts, save the build and print the build sheet.</p></div>
 
     <div class="vst-head">
       <span class="vst-eyebrow mono"><i aria-hidden="true"></i>VH-07B · The Studio</span>
       <button class="vst-carchip" type="button" data-vst-goto="0" aria-label="Change car">
-        <span class="mono">Car</span><b data-vst-carname>Porsche 911 GT3</b><em class="mono" data-vst-carsub>992 · 4.0 flat-six</em><i class="mono">Change</i>
+        <span class="mono">Car</span><b data-vst-carname>BMW M4 Competition</b><em class="mono" data-vst-carsub>G82 · S58</em><i class="mono">Change</i>
       </button>
       <div class="vst-paintchip" aria-live="polite"><i data-vst-paintdot></i><span><b data-vst-paintname>VagHaus Red</b><em class="mono" data-vst-paintsub>Solid · Gloss</em></span></div>
     </div>
@@ -35,6 +36,10 @@
 
     <div class="vst-dock">
       <button class="vst-spin" type="button" data-vst="spin" aria-pressed="true" title="Spin or stop the turntable"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="15" rx="9" ry="3.6"/><path d="M3 15v2.2c0 2 4 3.6 9 3.6s9-1.6 9-3.6V15"/><path d="M15.5 4.5 18 7l-2.5 2.5"/><path d="M18 7h-6a4 4 0 0 0-4 4"/></svg><span data-vst-spinlbl>Turntable on</span></button>
+      <div class="vst-modes" role="group" aria-label="Look inside">
+        <button type="button" data-mode="bonnet" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15h18l-2-4H5z"/><path d="M5 11 8 5h8l3 6" /><path d="M6 18h2M16 18h2"/></svg><span>Open bonnet</span></button>
+        <button type="button" data-mode="xray" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2"/></svg><span>Under the skin</span></button>
+      </div>
       <div class="vst-views" role="group" aria-label="Camera views">
         <button type="button" data-view="q34" aria-pressed="true">3/4</button><button type="button" data-view="front">Front</button><button type="button" data-view="side">Side</button><button type="button" data-view="rear">Rear</button><button type="button" data-view="top">Top</button>
       </div>
