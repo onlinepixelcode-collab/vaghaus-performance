@@ -382,3 +382,17 @@ body[data-page="studio"].vst-fabin .ai-fab{right:calc(var(--vst-pw) + 22px);bott
   .vst-pop{left:10px;right:10px;width:auto;bottom:84px;max-height:58%}
 }
 @media (max-width:560px){.vst-hots{display:block}.vst-hot span{display:none}.vst-hot i{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:8.5px}}
+
+/* phones: while a part sheet is open, lift the car + pins into the space above it */
+#vst-canvas,.vst-hots{transition:transform .45s var(--ease)}
+@media (max-width:820px){
+  .vst.pop-open #vst-canvas,.vst.pop-open .vst-hots{transform:translateY(-24%)}
+  .vst.pop-open .vst-dock{opacity:0;pointer-events:none}
+  .vst-pop{bottom:10px;max-height:46%}
+  .vst-pop-h{padding:12px 46px 10px 14px}
+  .vst-pop-l{padding:4px 8px}
+  .vst-pop-i{padding:7px 6px;grid-template-columns:44px minmax(0,1fr) 26px}
+  .vst-pop-i img{width:44px;height:44px}
+  .vst-pop-f{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){#vst-canvas,.vst-hots{transition:none}}
